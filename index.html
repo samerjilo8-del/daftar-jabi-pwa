@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="دفتر الجابي — تطبيق محلي لإعداد الإيصالات وحفظها وإدارتها">
+<title>دفتر الجابي | إدارة الإيصالات</title>
+<style>
+@font-face{font-family:FormalArabic;src:url('assets/formal-arabic.ttf') format('truetype');font-weight:100 900;font-display:swap}
+:root{--green:#174f40;--green-2:#216552;--green-3:#eaf2ee;--gold:#b8a57b;--ink:#263a34;--muted:#68766f;--line:#d9e0dc;--paper:#fff;--bg:#f1f4f1;--warn:#8a5d14;--warn-bg:#fff8e8;--danger:#a33d36;--shadow:0 18px 50px rgba(27,59,47,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:FormalArabic,"Noto Naskh Arabic",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(184,165,123,.55);outline-offset:2px}.topbar{background:var(--green);color:#fff;min-height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:10px clamp(16px,4vw,56px);box-shadow:0 4px 18px rgba(13,52,40,.14)}.brand{display:flex;align-items:center;gap:12px;min-width:190px}.brand img{width:48px;height:39px;object-fit:contain;filter:brightness(0) invert(1)}.brand-title{font-size:21px;font-weight:800;line-height:1.1}.brand-sub{font-size:12px;color:#d5e4dd}.tabs{display:flex;justify-content:center;gap:9px}.tab-button{border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;transition:.15s}.tab-button:hover{background:rgba(255,255,255,.1)}.tab-button.active{background:#fff;color:var(--green);border-color:#fff}.top-caption{justify-self:end;color:#dce9e2;font-size:14px;display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}main{max-width:1360px;padding:28px 24px 60px;margin:auto}.tab-view{display:none}.tab-view.active{display:block}.panel{background:var(--paper);border:1px solid rgba(22,71,56,.08);border-radius:23px;box-shadow:var(--shadow);overflow:hidden}.panel-top{height:8px;background:linear-gradient(90deg,var(--gold) 0 18%,var(--green) 18% 100%)}.form-wrap{padding:clamp(20px,3vw,40px)}.doc-header{display:grid;grid-template-columns:140px 1fr 300px;direction:ltr;align-items:center;gap:20px;padding:0 0 22px;border-bottom:1px solid var(--line);margin-bottom:20px}.doc-header>*{direction:rtl}.emblem-wrap{width:124px;height:106px;border:1px solid var(--line);border-radius:18px;background:#faf9f5;display:grid;place-items:center}.emblem{width:86px;height:68px;object-fit:contain}.doc-title{text-align:center}.doc-title h1{font-size:clamp(24px,3vw,34px);color:var(--green);margin:0;font-weight:800}.doc-title .gold-rule{height:3px;width:66px;background:var(--gold);border-radius:4px;margin:10px auto 0}.institution{border-right:3px solid var(--gold);padding:4px 15px 4px 0;text-align:right}.institution strong{display:block;color:var(--green);font-size:18px}.institution span{display:block;color:var(--muted);font-size:14px}.draft-banner{background:var(--warn-bg);border:1px solid #edd8a7;color:#70501c;padding:12px 16px;border-radius:13px;margin-bottom:20px;display:flex;align-items:flex-start;gap:10px}.draft-banner strong{white-space:nowrap}.draft-icon{font-size:20px;line-height:1}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:20px 0 12px}.section-heading h2{margin:0;color:var(--green);font-size:21px}.section-heading p{margin:0;color:var(--muted);font-size:13px}.fields-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.identity-fields{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}.field-card{min-width:0;border:1px solid var(--line);border-radius:13px;padding:10px 13px 8px;background:#fff}.field-card label,.field-label{display:block;color:#53645c;font-size:13px;font-weight:700;margin-bottom:3px}.field-card input,.field-card select{width:100%;border:0;border-bottom:1px dashed #bfcac4;border-radius:0;background:transparent;color:var(--ink);padding:7px 0;min-width:0}.field-card input:focus,.field-card select:focus{outline:0;border-bottom:2px solid var(--green)}.field-card.wide{grid-column:span 1}.field-card select{appearance:auto}.selection-note{margin:14px 0 22px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:#f7f9f7;display:grid;grid-template-columns:minmax(230px,1fr) 1.3fr;gap:18px;align-items:center}.selection-note strong{color:var(--green);display:block}.selection-note p{margin:2px 0 0;color:var(--muted);font-size:13px}.selection-note .hint{font-size:13px;color:var(--muted)}.fee-list-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden}.fee-list{display:block}.fee-item{padding:8px 13px;border-bottom:1px solid var(--line);background:#fff}.fee-item:last-child{border-bottom:0}.fee-item:nth-child(even){background:#f7f9f7}.fee-item-line{display:block;line-height:1.9}.fee-item-line strong{color:var(--green);font-weight:800}.fee-item-line .fee-status{font-size:11px;color:var(--warn);margin-inline-start:7px}.fee-item-line .fee-quantity{color:var(--muted);font-size:13px}.fee-inline-input{display:inline-block;vertical-align:middle;border:1px solid #d4ddd8;border-radius:8px;padding:4px 7px;background:#fff;color:var(--ink);font:inherit}.fee-inline-input.name{width:190px}.fee-inline-input.qty{width:68px}.fee-inline-input.amount{width:90px}.fee-item-line .fee-manual-total{white-space:nowrap}.calc-footnote{font-size:12px;color:var(--muted);margin:9px 2px 0}.totals-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.total-box{border:1px solid var(--line);border-radius:15px;padding:13px 16px;background:#f5f9f6}.total-box.words{background:#fff}.total-box label{display:block;color:var(--green);font-weight:800;margin-bottom:5px}.total-box input,.total-box textarea{width:100%;border:0;border-bottom:1px dashed #aebdb4;background:transparent;padding:8px 0;color:var(--ink);font-size:19px}.total-box input{font-weight:800}.total-box textarea{min-height:50px;resize:vertical;font-size:16px}.total-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin:9px 3px 0}.actions{display:flex;gap:10px;justify-content:flex-start;margin-top:22px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--green);padding:10px 17px;font-weight:800;transition:.15s}.btn:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(18,69,51,.1)}.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}.btn.gold{background:#f7f3e9;border-color:#dfd2af;color:#6e5828}.btn.danger{color:var(--danger);border-color:#edcfcc}.btn.small{padding:6px 11px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}.card-inner{padding:clamp(20px,3vw,36px)}.view-title{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}.view-title h1{font-size:26px;color:var(--green);margin:0}.view-title p{color:var(--muted);margin:3px 0}.archive-toolbar{display:grid;grid-template-columns:minmax(240px,1fr) auto;gap:14px;align-items:center;margin-bottom:14px}.search{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 14px;background:#fff}.archive-count{color:var(--muted);font-size:14px}.archive-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}.archive-table{width:100%;border-collapse:collapse;min-width:760px}.archive-table th{background:var(--green);color:#fff;padding:11px 12px;text-align:right}.archive-table td{padding:10px 12px;border-top:1px solid var(--line)}.archive-table tbody tr:nth-child(even){background:#f7f9f7}.archive-actions{display:flex;gap:6px;flex-wrap:wrap}.archive-empty{text-align:center;color:var(--muted);padding:23px!important}.archive-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#eef5f0;border:1px solid #d9e6de;border-radius:13px;padding:13px 16px;margin-top:15px;color:var(--green);font-weight:800}.archive-summary span:last-child{font-size:20px}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.settings-card{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}.settings-card h2{margin:0 0 12px;color:var(--green);font-size:20px}.settings-card h3{font-size:16px;margin:17px 0 8px;color:var(--green)}.settings-card p{margin:4px 0 12px;color:var(--muted);font-size:13px}.setting-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,180px);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #edf0ee}.setting-row:last-child{border-bottom:0}.setting-row label{font-weight:700}.setting-row input[type=number],.setting-row input[type=text]{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px}.setting-row .toggle{display:flex;align-items:center;gap:8px;justify-content:flex-start}.toggle input{width:18px;height:18px;accent-color:var(--green)}.draft-alert{border-right:4px solid var(--gold);background:#fbf8f0;padding:11px 13px;color:#6f5b2a;border-radius:8px;font-size:13px;margin:10px 0}.fee-def-list{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}.fee-def-list .setting-row{grid-template-columns:1fr 105px}.type-list{display:grid;gap:9px}.type-item{border:1px solid var(--line);border-radius:11px;padding:11px 12px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.type-item strong{display:block;color:var(--ink)}.type-meta{color:var(--muted);font-size:12px}.type-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.tag{border:1px solid #d9e4dd;background:#f4f8f5;border-radius:999px;padding:2px 8px;font-size:11px;color:#476356}.type-actions{display:flex;gap:6px}.settings-footer{color:#87928d;font-size:12px;margin-top:18px}.modal{border:0;padding:0;border-radius:17px;width:min(600px,calc(100vw - 28px));box-shadow:0 25px 80px rgba(11,40,30,.3)}.modal::backdrop{background:rgba(18,38,31,.48)}.modal-content{padding:22px}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.modal-head h2{margin:0;color:var(--green)}.close-x{border:0;background:transparent;font-size:24px;color:var(--muted)}.modal-form{display:grid;gap:12px;margin-top:15px}.modal-form label{font-weight:700;color:#52645b}.modal-form input[type=text],.modal-form input[type=number]{display:block;width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-top:4px}.fee-checkboxes{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;background:#f7f9f7;border:1px solid var(--line);padding:11px;border-radius:11px}.fee-checkboxes label,.checkline{display:flex;align-items:center;gap:8px;font-weight:500}.fee-checkboxes input,.checkline input{accent-color:var(--green)}.modal-actions{display:flex;gap:9px;justify-content:flex-start;margin-top:18px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}.detail-cell{background:#f7f9f7;border:1px solid var(--line);border-radius:9px;padding:8px 10px}.detail-cell small{display:block;color:var(--muted)}.detail-lines{border-collapse:collapse;width:100%;margin-top:10px}.detail-lines td,.detail-lines th{border-bottom:1px solid var(--line);padding:7px;text-align:right}.detail-lines th{color:var(--green)}.detail-fees{margin-top:10px;border-top:1px solid var(--line)}.detail-fee-line{padding:7px;border-bottom:1px solid var(--line)}.detail-fee-line strong{color:var(--green)}.print-sheet{display:none}
+@media(max-width:980px){.topbar{grid-template-columns:1fr auto}.top-caption{display:none}.fields-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.field-card.wide{grid-column:span 2}.doc-header{grid-template-columns:100px 1fr 240px}.emblem-wrap{width:94px;height:86px}.emblem{width:72px;height:56px}.settings-grid{grid-template-columns:1fr}.fee-def-list{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){body{font-size:15px}.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:10px 13px}.brand{min-width:0}.brand img{width:38px;height:32px}.brand-title{font-size:18px}.brand-sub{font-size:11px}.tabs{width:100%;order:3;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tab-button{padding:8px 5px;font-size:14px;border-radius:9px}.topbar{position:static}main{padding:14px 10px 35px}.panel{border-radius:16px}.form-wrap,.card-inner{padding:16px 13px}.doc-header{grid-template-columns:62px 1fr;gap:10px;padding-bottom:15px}.emblem-wrap{width:58px;height:58px;border-radius:12px}.emblem{width:44px;height:38px}.doc-title h1{font-size:22px}.doc-title .gold-rule{margin-top:6px;width:45px}.institution{grid-column:1/-1;border-right:2px solid var(--gold);padding-right:9px}.institution strong{font-size:15px}.institution span{font-size:12px;display:inline;margin-inline-end:6px}.draft-banner{font-size:13px;padding:10px}.draft-banner strong{white-space:normal}.section-heading{align-items:flex-start;flex-direction:column;gap:3px}.section-heading h2{font-size:19px}.fields-grid{grid-template-columns:1fr 1fr;gap:8px}.field-card{padding:8px 10px}.field-card.wide{grid-column:span 2}.field-card label{font-size:12px}.field-card input,.field-card select{font-size:14px}.selection-note{grid-template-columns:1fr;gap:6px;padding:11px;margin:11px 0 17px}.fee-list-wrap{border-radius:11px}.fee-item{padding:8px 10px}.fee-item-line{line-height:2}.fee-inline-input.name{width:min(190px,52vw)}.fee-inline-input.qty{width:58px}.fee-inline-input.amount{width:78px}.totals-grid{grid-template-columns:1fr;gap:9px}.total-box{padding:11px 13px}.total-box textarea{font-size:15px}.total-meta{font-size:12px}.actions{display:grid;grid-template-columns:1fr 1fr}.actions .btn{padding:9px 8px;font-size:14px}.archive-toolbar{grid-template-columns:1fr;gap:6px}.archive-count{justify-self:start}.view-title h1{font-size:22px}.view-title p{font-size:13px}.archive-summary{align-items:flex-start;flex-direction:column}.archive-summary span:last-child{font-size:18px}.settings-card{padding:14px}.settings-card h2{font-size:18px}.setting-row{grid-template-columns:1fr minmax(100px,130px);gap:8px;font-size:14px}.fee-def-list{grid-template-columns:1fr}.type-item{grid-template-columns:1fr}.type-actions{justify-content:flex-start}.fee-checkboxes{grid-template-columns:1fr}.detail-grid{grid-template-columns:1fr}.type-meta{font-size:11px}}
+@media print{@page{size:A4;margin:13mm}body{background:#fff!important;font-size:12pt;color:#172820}.topbar,main,.modal{display:none!important}.print-sheet{display:block!important;width:100%;font-family:FormalArabic,"Noto Naskh Arabic",Tahoma,serif}.print-head{display:grid;grid-template-columns:100px 1fr 220px;direction:ltr;align-items:center;gap:12px;border-bottom:2px solid #174f40;padding-bottom:12px;margin-bottom:16px}.print-head>*{direction:rtl}.print-head img{width:80px;height:66px;object-fit:contain}.print-title{text-align:center;color:#174f40;font-size:23px;font-weight:800}.print-inst{border-right:2px solid #b8a57b;padding-right:9px}.print-inst strong,.print-inst span{display:block}.print-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.print-cell{border:1px solid #bfcac4;border-radius:6px;padding:7px}.print-cell strong{display:block;color:#53645c;font-size:10pt}.print-fees{margin:12px 0;border:1px solid #aebbb4;border-radius:6px;overflow:hidden}.print-fees h3{margin:0;padding:7px 9px;background:#edf3ef;color:#174f40;font-size:12pt}.print-fee-line{padding:6px 9px;border-top:1px solid #d5ddd8;line-height:1.7}.print-fee-line strong{color:#174f40}.print-total{border:1px solid #aebbb4;border-radius:8px;padding:12px;margin-top:13px}.print-sign{display:flex;justify-content:space-between;margin-top:45px}.draft-print-note{color:#775a22;font-size:9pt;border:1px solid #d9c79c;padding:7px;margin-top:12px}}
+
+/* Legacy-inspired page sequence: centered masthead, navigation below, and ordered receipt fields. */
+.topbar{max-width:1050px;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:8px;margin:0 auto;padding:16px 18px 14px;border-radius:15px 15px 0 0;border-bottom:4px solid var(--gold);box-shadow:none;text-align:center}
+.brand{min-width:0;flex-direction:column;justify-content:center;gap:6px}
+.brand img{width:50px;height:40px}
+.brand-title{font-size:24px}
+.brand-sub{font-size:13px}
+.top-caption{display:none}
+.tabs{max-width:1050px;margin:10px auto 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:5px;background:#e5ece7;border-radius:12px}
+.tab-button{background:transparent;color:var(--green);border-color:transparent;padding:11px 10px;border-radius:8px}
+.tab-button:hover{background:#d8e4dc}
+.tab-button.active{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 2px 5px rgba(18,63,53,.16)}
+main{max-width:1050px;padding:0 0 60px;margin:auto}
+.panel{border-radius:13px}
+.panel-top{display:none}
+.form-wrap{padding:clamp(16px,2.3vw,24px)}
+.transaction-fields{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0}
+@media(max-width:640px){
+  .topbar{margin:0 10px;padding:12px 10px;border-radius:0 0 10px 10px}
+  .brand{flex-direction:row;gap:9px}
+  .brand img{width:39px;height:34px}
+  .brand-title{font-size:19px}
+  .brand-sub{font-size:11px}
+  .tabs{width:auto;max-width:none;margin:8px 10px 10px;padding:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tab-button{font-size:13px;padding:9px 4px}
+  main{padding:0 10px 35px}
+  .form-wrap{padding:16px 13px}
+  .transaction-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+
+/* Compact, semantic tables keep receipt details readable without horizontal scrolling. */
+.fee-list-wrap{overflow:hidden}
+.fee-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.fee-table th{background:#e8efea;color:var(--green);padding:9px 8px;text-align:right;border-bottom:1px solid var(--line);line-height:1.4}
+.fee-table td{padding:8px;border-top:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere;line-height:1.5}
+.fee-table tbody tr:first-child td{border-top:0}
+.fee-table tbody tr:nth-child(even){background:#f7f9f7}
+.fee-table th:nth-child(1),.fee-table td:nth-child(1){width:35%}
+.fee-table th:nth-child(2),.fee-table td:nth-child(2){width:20%}
+.fee-table th:nth-child(3),.fee-table td:nth-child(3){width:19%}
+.fee-table th:nth-child(4),.fee-table td:nth-child(4){width:26%}
+.fee-table .fee-status{display:block;margin-top:2px;font-size:11px;color:var(--warn)}
+.fee-table-input{display:block;width:100%;min-width:0;max-width:100%;margin-top:4px;padding:6px;border:1px solid #d4ddd8;border-radius:7px;background:#fff;color:var(--ink);font:inherit;font-size:13px}
+.archive-table-wrap{overflow:hidden}
+.archive-table{width:100%;min-width:0;table-layout:fixed}
+.archive-table th,.archive-table td{padding:8px 7px;font-size:13px;overflow-wrap:anywhere;vertical-align:middle}
+.archive-table th:nth-child(1),.archive-table td:nth-child(1){width:14%}
+.archive-table th:nth-child(2),.archive-table td:nth-child(2){width:22%}
+.archive-table th:nth-child(3),.archive-table td:nth-child(3){width:18%}
+.archive-table th:nth-child(4),.archive-table td:nth-child(4){width:16%}
+.archive-table th:nth-child(5),.archive-table td:nth-child(5){width:30%}
+@media(max-width:640px){
+  .fee-table{font-size:11px}
+  .fee-table th,.fee-table td{padding:5px 3px;line-height:1.35}
+  .fee-table th:nth-child(1),.fee-table td:nth-child(1){width:37%}
+  .fee-table th:nth-child(2),.fee-table td:nth-child(2){width:19%}
+  .fee-table th:nth-child(3),.fee-table td:nth-child(3){width:19%}
+  .fee-table th:nth-child(4),.fee-table td:nth-child(4){width:25%}
+  .fee-table-input{padding:5px 3px;font-size:11px}
+  .archive-table th,.archive-table td{padding:6px 3px;font-size:11px}
+  .archive-table th:nth-child(1),.archive-table td:nth-child(1){width:14%}
+  .archive-table th:nth-child(2),.archive-table td:nth-child(2){width:20%}
+  .archive-table th:nth-child(3),.archive-table td:nth-child(3){width:19%}
+  .archive-table th:nth-child(4),.archive-table td:nth-child(4){width:16%}
+  .archive-table th:nth-child(5),.archive-table td:nth-child(5){width:31%}
+  .archive-actions{gap:3px}
+  .archive-actions .btn.small{padding:4px 5px;font-size:10px}
+}
+
+/* Legacy دفتر الجابي appearance with the same order and simple card treatment. */
+:root{--green:#123f35;--green-2:#1d5b4b;--gold:#b18a45;--bg:#edf1ee;--line:#cbd5cf;--ink:#1e2b25;--paper:#fff;--shadow:0 2px 8px rgba(19,45,32,.07)}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font-family:FormalArabic,Tahoma,Arial,sans-serif;font-size:16px;line-height:1.5}
+.topbar{max-width:1050px;min-height:0;margin:0 auto;padding:18px;background:var(--green);color:#fff;text-align:center;border-bottom:4px solid var(--gold);border-radius:12px 12px 0 0;box-shadow:none;display:block}
+.legacy-ministry{font-size:14px;line-height:1.35}.legacy-municipality{font-size:15px;font-weight:700;line-height:1.2;margin:2px 0;color:#e6eee9}
+.legacy-title{display:flex;justify-content:center;align-items:center;gap:9px;margin:6px 0}
+.legacy-title img{width:42px;height:38px;object-fit:contain;filter:brightness(0) invert(1)}
+.legacy-title h1{margin:0;font-size:23px;line-height:1.25;color:#fff}
+.topbar p{margin:4px;font-size:13px;color:#e6eee9}
+.top-caption{display:none}
+.tabs{max-width:1050px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px auto 12px;padding:5px;background:#dfe8e2;border-radius:10px}
+.tab-button{min-width:0;padding:11px 5px;border:0;border-radius:7px;background:#e6eee9;color:var(--green);font-size:13px;white-space:nowrap}
+.tab-button.active{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 2px 5px rgba(18,63,53,.18)}
+.tab-button:hover{background:#d5e3da;color:var(--green)}
+.tab-button.active:hover{background:var(--green);color:#fff}
+main{max-width:1050px;margin:0 auto;padding:0}
+.panel{background:#fff;border:1px solid var(--line);padding:16px;margin:12px 0;box-shadow:var(--shadow);border-radius:8px;overflow:visible}
+.panel-top{display:none}
+.form-wrap,.card-inner{padding:0}
+.section-heading{display:block;margin:0 0 14px;padding:0 0 9px;border-bottom:1px solid var(--line)}
+.section-heading h2{font-size:17px;color:var(--green);margin:0;font-weight:800}
+.section-heading p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.section-heading.fee-heading{margin-top:18px;padding-bottom:0;border-bottom:0}
+.fields-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.identity-fields{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}
+.transaction-fields{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 0}
+.field-card{min-width:0;border:0;border-radius:0;padding:0;background:transparent}
+.field-card label{display:block;color:var(--ink);font-size:13px;font-weight:700;margin:0 0 6px}
+.field-card input,.field-card select{display:block;width:100%;min-width:0;padding:11px;border:1px solid #aebdb4;border-radius:7px;background:#fff;color:#17251e;font:inherit;font-size:15px}
+.field-card input:focus,.field-card select:focus{outline:2px solid rgba(177,138,69,.35);border-color:var(--green)}
+.fee-list-wrap{margin-top:8px;border:1px solid var(--line);border-radius:6px;overflow:visible;background:#fff}
+.fee-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.fee-table th{background:#e9efeb;color:var(--green);padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);line-height:1.35}
+.fee-table td{padding:5px 8px;border-top:1px solid #e1e8e3;vertical-align:middle;overflow-wrap:anywhere;line-height:1.35}
+.fee-table tbody tr:first-child td{border-top:0}
+.fee-table tbody tr:nth-child(even){background:#fafbfa}
+.fee-table th:nth-child(1),.fee-table td:nth-child(1){width:38%}
+.fee-table th:nth-child(2),.fee-table td:nth-child(2){width:18%}
+.fee-table th:nth-child(3),.fee-table td:nth-child(3){width:17%}
+.fee-table th:nth-child(4),.fee-table td:nth-child(4){width:27%}
+.fee-table .fee-status{display:block;margin-top:2px;font-size:11px;color:#77643d}
+.fee-table-input{display:block;width:100%;min-width:0;max-width:100%;margin-top:3px;padding:5px 6px;border:1px solid #aebdb4;border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:13px}
+.total{background:#edf5ef;border:2px solid var(--green-2);padding:12px;margin-top:12px;border-radius:7px;text-align:right}
+.legacy-total-label{font-weight:700}
+.legacy-total-amount{font-size:25px;color:#c62828}
+.legacy-per-item{font-size:12px;color:#56665e;margin-top:4px}
+.legacy-words{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid #d5dfd8}
+.legacy-words label{font-weight:700;font-size:13px}
+.legacy-words textarea{width:100%;min-width:0;min-height:38px;resize:vertical;padding:7px;border:1px solid #aebdb4;border-radius:6px;background:#fff;font:inherit;font-size:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start;margin-top:14px}
+.btn{border:0;border-radius:7px;background:var(--green);color:#fff;padding:11px 15px;font-weight:700;box-shadow:none}
+.btn:hover{transform:none;box-shadow:0 2px 5px rgba(18,63,53,.18)}
+.btn.primary{background:var(--green);border:0;color:#fff}
+.btn.gold{background:#8a682e;border:0;color:#fff}
+.btn.danger{background:#9b3434;border:0;color:#fff}
+.btn.small{padding:6px 9px;font-size:12px}
+.card-inner{padding:0}
+.view-title{margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.view-title h1{font-size:21px;color:var(--green);margin:0}
+.view-title p{color:var(--muted);margin:3px 0 0;font-size:13px}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.settings-card{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fff}
+.settings-card h2{margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line);color:var(--green);font-size:17px}
+.archive-table-wrap{overflow:hidden;border:1px solid var(--line);border-radius:6px}
+.archive-table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse}
+.archive-table th{background:var(--green);color:#fff;padding:8px 7px;text-align:right;font-size:13px}
+.archive-table td{padding:8px 7px;border-top:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
+.archive-table th:nth-child(1),.archive-table td:nth-child(1){width:14%}
+.archive-table th:nth-child(2),.archive-table td:nth-child(2){width:22%}
+.archive-table th:nth-child(3),.archive-table td:nth-child(3){width:18%}
+.archive-table th:nth-child(4),.archive-table td:nth-child(4){width:16%}
+.archive-table th:nth-child(5),.archive-table td:nth-child(5){width:30%}
+.print-fee-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.print-fee-table th,.print-fee-table td{border:1px solid #bfcac4;padding:6px;text-align:right}
+.print-fee-table th{background:#edf3ef;color:#174f40}
+@media(max-width:640px){
+  body{padding:5px;font-size:14px}
+  .topbar{padding:12px 8px;border-radius:9px 9px 0 0}
+  .legacy-ministry{font-size:11px;line-height:1.2}
+  .legacy-municipality{font-size:12px;line-height:1.1;margin:2px 0}
+  .legacy-title{gap:7px;margin:5px 0}
+  .legacy-title img{width:34px;height:31px}
+  .legacy-title h1{font-size:18px}
+  .topbar p{font-size:11px}
+  .tabs{width:100%;gap:4px;margin:8px auto;padding:4px}
+  .tab-button{padding:9px 2px;font-size:11px;border-radius:7px}
+  main{width:100%;padding:0}
+  .panel{width:100%;min-width:0;padding:11px 9px;margin:8px 0;border-radius:8px}
+  .section-heading h2{font-size:15px}
+  .section-heading{margin-bottom:10px;padding-bottom:7px}
+  .fields-grid,.identity-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .transaction-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+  .field-card label{font-size:12px;line-height:1.5;margin-bottom:4px}
+  .field-card input,.field-card select{min-width:0;padding:10px 7px;font-size:14px;border-radius:6px}
+  .fee-table{font-size:11px}
+  .fee-table th,.fee-table td{padding:5px 3px;line-height:1.3}
+  .fee-table th:nth-child(1),.fee-table td:nth-child(1){width:37%}
+  .fee-table th:nth-child(2),.fee-table td:nth-child(2){width:19%}
+  .fee-table th:nth-child(3),.fee-table td:nth-child(3){width:18%}
+  .fee-table th:nth-child(4),.fee-table td:nth-child(4){width:26%}
+  .fee-table-input{padding:4px 3px;font-size:11px}
+  .total{padding:10px;margin-top:10px}
+  .legacy-total-amount{font-size:22px}
+  .legacy-words{grid-template-columns:1fr auto;gap:6px}
+  .legacy-words label{grid-column:1/-1}
+  .legacy-words textarea{font-size:13px}
+  .actions{gap:6px;margin-top:11px}
+  .actions .btn{flex:1 1 calc(50% - 6px);padding:10px 6px;font-size:12px}
+  .settings-grid{grid-template-columns:1fr}
+  .settings-card{padding:10px}
+  .archive-table th,.archive-table td{padding:6px 3px;font-size:11px}
+  .archive-actions{gap:3px}
+  .archive-actions .btn.small{padding:4px 5px;font-size:10px}
+}
+
+
+/* Fit the complete receipt on a phone screen while retaining the old ledger order. */
+@media(max-width:640px){
+  body{padding:3px;font-size:12px;line-height:1.18}
+  .topbar{padding:7px 6px;border-radius:7px 7px 0 0}
+  .legacy-ministry{font-size:11px;line-height:1.15}
+  .legacy-title{gap:5px;margin:2px 0}
+  .legacy-title img{width:27px;height:24px}
+  .legacy-title h1{font-size:18px;line-height:1.1}
+  .topbar p{font-size:10px;line-height:1.1;margin:2px}
+  .tabs{margin:4px auto 5px;padding:3px;gap:3px}
+  .tab-button{padding:5px 2px;font-size:11px;line-height:1.1}
+  main{padding:0}
+  .panel{margin:0;padding:7px 6px;border-radius:7px}
+  .section-heading{margin:0 0 4px;padding:0 0 3px}
+  .section-heading h2{font-size:13px;line-height:1.15}
+  .section-heading.fee-heading{margin:5px 0 3px;padding:0;border:0}
+  .fields-grid,.identity-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px;margin-bottom:0}
+  .transaction-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px;margin:5px 0 0}
+  .transaction-fields .field-card:last-child{grid-column:auto}
+  .field-card label{font-size:10px;line-height:1.08;margin:0 0 1px;min-height:0}
+  .field-card input,.field-card select{height:25px;padding:3px 5px;font-size:12px;line-height:1.05;border-radius:4px}
+  .fee-list-wrap{margin-top:3px;border-radius:4px}
+  .fee-table{font-size:10px;line-height:1.08}
+  .fee-table th,.fee-table td{padding:2px 3px;line-height:1.08}
+  .fee-table th{font-size:10px}
+  .fee-table td strong{font-size:10px;line-height:1.08}
+  .fee-table th:nth-child(1),.fee-table td:nth-child(1){width:39%}
+  .fee-table th:nth-child(2),.fee-table td:nth-child(2){width:18%}
+  .fee-table th:nth-child(3),.fee-table td:nth-child(3){width:17%}
+  .fee-table th:nth-child(4),.fee-table td:nth-child(4){width:26%}
+  .fee-table .fee-status{font-size:8px;margin:0;line-height:1}
+  .fee-table-input{height:20px;min-height:20px;margin:0;padding:1px 2px;font-size:9px;line-height:1;border-radius:3px}
+  .fee-table-input::placeholder{font-size:9px}
+  .total{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:4px;row-gap:3px;padding:5px 6px;margin-top:5px;border-width:1px;border-radius:5px;line-height:1.1}
+  .legacy-total-label{grid-column:1;grid-row:1;font-size:11px;white-space:nowrap}
+  .legacy-total-amount{grid-column:2;grid-row:1;font-size:19px;line-height:1.05}
+  .total>span{grid-column:3;grid-row:1;font-size:10px}
+  .legacy-per-item{display:none}
+  .legacy-words{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr) auto;gap:4px;margin-top:4px;padding-top:4px}
+  .legacy-words label{grid-column:auto;font-size:10px;line-height:1.05;white-space:nowrap}
+  .legacy-words textarea{height:24px;min-height:24px;resize:none;padding:2px 3px;font-size:10px;line-height:1.05}
+  .legacy-words .btn.small{padding:3px 4px;font-size:9px;line-height:1.05;white-space:nowrap}
+  .actions{gap:5px;margin-top:5px}
+  .actions .btn{height:27px;min-height:27px;padding:4px 5px;font-size:11px;line-height:1}
+}
+
+/* Visible column separators in the receipt fee table. */
+.fee-table th:not(:last-child),.fee-table td:not(:last-child){border-left:1px solid #9eaaa2}
+/* Old ledger table treatment: full cell borders, pale green header and compact spacing. */
+.archive-table th:nth-child(1),.archive-table td:nth-child(1){width:14%}
+.archive-table th:nth-child(2),.archive-table td:nth-child(2){width:14%}
+.archive-table th:nth-child(3),.archive-table td:nth-child(3){width:18%}
+.archive-table th:nth-child(4),.archive-table td:nth-child(4){width:20%}
+.archive-table th:nth-child(5),.archive-table td:nth-child(5){width:14%}
+.archive-table th:nth-child(6),.archive-table td:nth-child(6){width:20%}
+@media(max-width:640px){.archive-table th:nth-child(1),.archive-table td:nth-child(1){width:13%}.archive-table th:nth-child(2),.archive-table td:nth-child(2){width:11%}.archive-table th:nth-child(3),.archive-table td:nth-child(3){width:17%}.archive-table th:nth-child(4),.archive-table td:nth-child(4){width:18%}.archive-table th:nth-child(5),.archive-table td:nth-child(5){width:13%}.archive-table th:nth-child(6),.archive-table td:nth-child(6){width:28%}}
+.fee-table th,.fee-table td{border:1px solid #9eaaa2}
+.fee-table th{background:#e9efeb;color:#173e33;padding:7px 8px}
+.fee-table td{padding:5px 8px}
+.currency-conversion{min-height:15px;margin:3px 1px 0;color:#53645c;font-size:10px;line-height:1.2}
+.currency-conversion.error{color:#9b3434;font-weight:700}
+.currency-conversion:empty{display:none}
+@media(max-width:640px){.fee-table th,.fee-table td{padding:5px 3px}.currency-conversion{font-size:9px}}
+
+@media(max-width:640px){
+  .archive-table-wrap{border:0;overflow:visible}
+  .archive-table,.archive-table tbody{display:block;width:100%;max-width:100%;min-width:0}
+  .archive-table thead{display:none}
+  .archive-table tbody{display:grid;gap:7px}
+  .archive-table tbody tr{display:grid;width:100%;min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 5px;padding:2px;border:1px solid var(--line);border-radius:7px;background:#fff;overflow:hidden}
+  .archive-table tbody tr:nth-child(even){background:#f7f9f7}
+  .archive-table tbody td{display:flex;width:auto!important;max-width:100%;flex-direction:column;min-width:0;padding:6px;border:0;font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+  .archive-table tbody td:before{content:attr(data-label);margin-bottom:2px;color:var(--muted);font-size:10px;font-weight:700}
+  .archive-table tbody td:nth-child(5){color:var(--green);font-weight:800}
+  .archive-table tbody td:nth-child(6){grid-column:1/-1;flex-direction:row;align-items:center;gap:5px;border-top:1px solid var(--line);padding-top:6px}
+  .archive-table tbody td:nth-child(6):before{content:"الإجراء";margin:0 0 0 4px}
+  .archive-table tbody td.archive-empty{grid-column:1/-1;display:block;text-align:center}
+  .archive-table tbody td.archive-empty:before{content:none}
+  .archive-actions{gap:5px}
+  .archive-actions .btn.small{padding:5px 8px;font-size:11px}
+}
+.custom-fee-editor-list{display:grid;gap:8px;margin:8px 0}
+.custom-fee-editor-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,130px) auto;align-items:end;gap:7px;padding:8px;border:1px solid var(--line);border-radius:9px;background:#f7f9f7}
+.custom-fee-editor-row label{font-size:13px;font-weight:700}
+.custom-fee-editor-row input{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:7px;padding:7px;background:#fff}
+.topbar{position:relative;padding-right:76px}
+.legacy-emblem{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:44px;height:42px;object-fit:contain}
+@media(max-width:640px){.topbar{padding:7px 42px 7px 6px}.legacy-emblem{right:6px;width:30px;height:28px}}
+@media(max-width:480px){.custom-fee-editor-row{grid-template-columns:minmax(0,1fr) minmax(78px,95px) auto;gap:5px;padding:6px}.custom-fee-editor-row .btn{padding:6px 7px;font-size:11px}}
+@media print{.print-head{direction:rtl;border-bottom:0;padding-bottom:0}}
+@media(max-width:640px){.fee-table td{padding-top:1px;padding-bottom:1px;line-height:1.05}}
+@media(max-width:480px){.modal-content{padding:12px}.modal-form{gap:6px;margin-top:8px}.modal-actions{margin-top:8px}.custom-fee-editor-list{gap:5px;margin:5px 0}.custom-fee-editor-row{padding:4px}.custom-fee-editor-row input{margin-top:2px;padding:5px}.fee-checkboxes{gap:3px 8px;padding:7px}}
+@media print{.tabs{display:none!important}}
+/* Archive: compact summary above a fully bordered table, including on phones. */
+.archive-overview{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:8px 12px;border:1px solid #eee5d2;border-radius:9px;background:#f7f3e9;text-align:center;color:var(--ink)}
+.archive-overview .archive-count{color:var(--ink);font-size:14px}
+.archive-total{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;color:var(--ink)}
+.archive-total strong{font-size:16px;color:var(--ink)}
+.archive-table th,.archive-table td{border:1px solid #aebbb4}
+@media(max-width:640px){
+  .archive-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:stretch}
+  .archive-overview{padding:6px 3px;gap:3px}
+  .archive-overview .archive-count{font-size:10px;line-height:1.2}
+  .archive-total{gap:3px;font-size:9px;line-height:1.2}
+  .archive-total strong{font-size:10px}
+  .archive-table-wrap{overflow:hidden;border:1px solid var(--line)}
+  .archive-table{display:table!important;width:100%;min-width:0;table-layout:fixed}
+  .archive-table thead{display:table-header-group!important}
+  .archive-table tbody{display:table-row-group!important}
+  .archive-table tbody tr{display:table-row!important}
+  .archive-table th{padding:5px 2px!important;font-size:9px!important;line-height:1.2}
+  .archive-table tbody td{display:table-cell!important;padding:5px 2px!important;border:1px solid var(--line)!important;font-size:9px!important;line-height:1.2;vertical-align:middle}
+  .archive-table tbody td:before{content:none!important}
+  .archive-table th:nth-child(1),.archive-table td:nth-child(1){width:14%}
+  .archive-table th:nth-child(2),.archive-table td:nth-child(2){width:13%}
+  .archive-table th:nth-child(3),.archive-table td:nth-child(3){width:18%}
+  .archive-table th:nth-child(4),.archive-table td:nth-child(4){width:18%}
+  .archive-table th:nth-child(5),.archive-table td:nth-child(5){width:14%}
+  .archive-table th:nth-child(6),.archive-table td:nth-child(6){width:23%}
+  .archive-actions{gap:2px;flex-wrap:wrap}
+  .archive-actions .btn.small{padding:3px 3px;font-size:9px}
+  .archive-table tbody td.archive-empty{display:table-cell!important;text-align:center}
+}
+.custom-stamp-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:9px;background:#f7f9f7}
+.custom-stamp-form label{display:block;min-width:0;color:#53645c;font-size:13px;font-weight:700}
+.custom-stamp-form label:first-child,.custom-stamp-form button{grid-column:1/-1}
+.custom-stamp-form input,.custom-stamp-form select{display:block;width:100%;margin-top:4px;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff;color:var(--ink)}
+.custom-stamp-form button{justify-self:start}
+.archive-person-extra{display:block;margin-top:2px;color:var(--muted);font-size:10px;line-height:1.2;overflow-wrap:anywhere}
+@media(max-width:640px){.custom-stamp-form{grid-template-columns:1fr 1fr;gap:6px;padding:8px}.custom-stamp-form label{font-size:11px}.custom-stamp-form input,.custom-stamp-form select{padding:7px 5px;font-size:12px}.custom-stamp-form button{width:100%;padding:8px;font-size:12px}.archive-person-extra{font-size:8px;line-height:1.1}}
+</style>
+<meta name="theme-color" content="#174f40">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script src="pwa-register.js" defer></script>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="legacy-ministry">الجمهورية العربية السورية | وزارة الإدارة المحلية والبيئة</div>
+  <img class="legacy-emblem" src="assets/syria-emblem.svg" alt="شعار النسر السوري">
+  <div class="legacy-title"><h1>دفتر الجابي — بلدية رأس الحصن</h1></div>
+  <p>نظام تنظيم الإيصالات والرسوم البلدية</p>
+  <div class="top-caption"><span id="page-caption">إيصال جديد</span></div>
+</header>
+<nav class="tabs no-print" aria-label="أقسام التطبيق">
+  <button class="tab-button active" type="button" data-tab="new">إيصال جديد</button>
+  <button class="tab-button" type="button" data-tab="archive">الأرشيف</button>
+  <button class="tab-button" type="button" data-tab="settings">الإعدادات</button>
+</nav>
+<main class="no-print">
+  <section class="tab-view active" id="new-view" aria-label="إيصال جديد">
+    <article class="panel">
+      <div class="panel-top"></div><div class="form-wrap">
+        <div class="section-heading"><h2>بيانات الإيصال والمكلف</h2></div>
+        <div class="fields-grid identity-fields">
+          <div class="field-card"><label for="taxpayer">اسم المكلف</label><input id="taxpayer" autocomplete="name" placeholder="الاسم الثلاثي"></div>
+          <div class="field-card"><label for="collector">اسم الجابي</label><input id="collector" placeholder="اسم الجابي"></div>
+          <div class="field-card"><label for="receiptDate">تاريخ الإيصال</label><input id="receiptDate" type="date"></div>
+          <div class="field-card"><label for="receiptNo">رقم الإيصال التسلسلي</label><input id="receiptNo" autocomplete="off" inputmode="numeric"></div>
+          <div class="field-card"><label for="unitName">اسم الوحدة</label><input id="unitName" type="text" placeholder="اسم الوحدة"></div>
+        </div>
+        <div class="fields-grid transaction-fields">
+          <div class="field-card"><label for="violationType">نوع المخالفة أو التكليف</label><select id="violationType"><option value="">اختر النوع</option></select></div>
+          <div class="field-card"><label for="baseAmount">قيمة المخالفة / الرسم الأساسي لكل معاملة (<span id="amountCurrencyUnit">ل.س</span>)</label><input id="baseAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="أدخل قيمة المخالفة يدويًا"></div>
+          <div class="field-card"><label for="quantity">عدد المخالفات</label><input id="quantity" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+          <div class="field-card"><label for="currency">عملة المبلغ المدخل</label><select id="currency"><option value="SYP">الليرة السورية الجديدة</option><option value="USD">الدولار الأمريكي</option></select></div>
+        </div>
+        <div id="currencyConversion" class="currency-conversion" role="status" aria-live="polite">تُدخل القيمة بالليرة السورية الجديدة.</div>
+        <div class="section-heading fee-heading"><h2>تفصيل الرسوم</h2></div>
+        <div class="fee-list-wrap" id="feeRows" aria-label="تفاصيل الرسوم والتكاليف"></div>
+        <div class="total">
+          <div class="legacy-total-label">المجموع النهائي بالليرة السورية</div>
+          <strong id="totalNumeric" class="legacy-total-amount">٠</strong> <span>ل.س</span>
+          <div class="legacy-per-item">المجموع لكل معاملة قبل ضرب الكمية: <strong id="perItemTotal">٠ ل.س</strong></div>
+          <div class="legacy-words"><label for="totalWords">المجموع كتابة</label><textarea id="totalWords" spellcheck="false"></textarea><button class="btn small" id="refreshWords" type="button">تحديث المجموع كتابة</button></div>
+        </div>
+        <div class="actions"><button class="btn primary" id="saveReceiptButton" type="button">حفظ الإيصال</button><button class="btn" id="printReceiptButton" type="button">طباعة</button><button class="btn" id="newReceipt" type="button">إيصال جديد</button></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="tab-view" id="archive-view" aria-label="أرشيف الإيصالات">
+    <article class="panel"><div class="panel-top"></div><div class="card-inner">
+      <div class="view-title"><div><h1>أرشيف الإيصالات</h1><p>الإيصالات المحفوظة على هذا الجهاز. تعديل الإعدادات لا يغيّر لقطات الإيصالات القديمة.</p></div></div>
+      <div class="archive-toolbar"><input id="archiveSearch" class="search" type="search" placeholder="ابحث برقم الإيصال أو اسم المكلف أو الوحدة" aria-label="البحث في الأرشيف"><div class="archive-overview"><div class="archive-count" id="archiveCount">٠ إيصال</div><div class="archive-total"><span>إجمالي جميع الإيصالات</span><strong id="archiveTotal">٠ ل.س</strong></div></div></div>
+      <div class="archive-table-wrap"><table class="archive-table"><thead><tr><th>رقم الإيصال</th><th>التاريخ</th><th>المكلف</th><th>نوع الرسم</th><th>الإجمالي</th><th>إجراء</th></tr></thead><tbody id="archiveRows"></tbody></table></div>
+      <div class="settings-footer">الحفظ محلي في هذا المتصفح فقط. لا يتم إرسال البيانات أو نشرها.</div>
+    </div></article>
+  </section>
+
+  <section class="tab-view" id="settings-view" aria-label="الإعدادات">
+    <article class="panel"><div class="panel-top"></div><div class="card-inner">
+      <div class="view-title"><div><h1>الإعدادات</h1><p>إدارة الجابي والتعريفات والرسوم المرتبطة.</p></div></div>
+      <div class="settings-grid">
+        <section class="settings-card">
+          <h2>بيانات الجابي</h2>
+          <div class="setting-row"><label for="settingsCollector">اسم الجابي الافتراضي</label><input id="settingsCollector" type="text" placeholder="أدخل اسم الجابي"></div>
+          <h3>العملة والتحويل</h3>
+          <p>أدخل يدويًا سعر الصرف المعتمد لليرة السورية الجديدة لكل دولار. لا يُستخدم أي سعر تلقائي.</p>
+          <div class="setting-row"><label for="settingsUsdRate">سعر الدولار الواحد بالليرة السورية الجديدة</label><input id="settingsUsdRate" type="number" min="0" step="0.0001" inputmode="decimal" placeholder="أدخل السعر يدويًا"></div>
+          <h3>قواعد الرسوم والطوابع</h3>
+      <div class="setting-row"><label for="draftEnabled">تفعيل قواعد المسودة في الحساب</label><label class="toggle"><input id="draftEnabled" type="checkbox"><span>تفعيل</span></label></div>
+          <div class="fee-def-list">
+            <div class="setting-row"><label for="rateSchool">المدارس (% من الأساس أو طابع سند)</label><input id="rateSchool" type="number" min="0" step="0.1"></div>
+            <div class="setting-row"><label for="rateLocal">المحلي (% من الأساس أو طابع سند)</label><input id="rateLocal" type="number" min="0" step="0.1"></div>
+            <div class="setting-row"><label for="localFixed">تكاليف محلية ثابتة (ل.س)</label><input id="localFixed" type="number" min="0" step="1"></div>
+            <div class="setting-row"><label for="sanadRate">طابع سند (بالألف)</label><input id="sanadRate" type="number" min="0" step="0.1"></div>
+            <div class="setting-row"><label for="warFee">طابع المجهود الحربي (ل.س)</label><input id="warFee" type="number" min="0" step="1"></div>
+            <div class="setting-row"><label for="martyrFee">طابع الشهيد (ل.س)</label><input id="martyrFee" type="number" min="0" step="1"></div>
+            <div class="setting-row"><label for="disabilityFee">طابع إعاقة (ل.س)</label><input id="disabilityFee" type="number" min="0" step="1"></div>
+            <div class="setting-row"><label for="financialFee">الطابع المالي (ل.س)</label><input id="financialFee" type="number" min="0" step="1"></div>
+          </div>
+          <h3>طابع الإيصال حسب قيمة كل مخالفة</h3>
+          <div class="fee-def-list">
+            <div class="setting-row"><label for="receiptStampLow">من ١٠٠ إلى أقل من ١٠٠٠</label><input id="receiptStampLow" type="number" min="0" step="1"></div>
+            <div class="setting-row"><label for="receiptStampMid">من ١٠٠٠ إلى أقل من ٥٠٠٠</label><input id="receiptStampMid" type="number" min="0" step="1"></div>
+            <div class="setting-row"><label for="receiptStampHigh">٥٠٠٠ فأكثر</label><input id="receiptStampHigh" type="number" min="0" step="1"></div>
+          </div>
+          <h3>الطوابع المخصصة المرتبطة بالتعريفات</h3>
+          <p>أضف طابعًا بقيمة ثابتة أو نسبة مئوية أو بالألف من قيمة المخالفة، ثم اربطه بالتعريف المطلوب. الطوابع الجديدة مسودات؛ لا تُحسب إلا عند ربطها وتفعيل قواعد المسودة.</p>
+          <div class="custom-stamp-form">
+            <label for="customStampName">اسم الطابع<input id="customStampName" type="text" placeholder="مثال: طابع إضافي"></label>
+            <label for="customStampMode">طريقة الحساب<select id="customStampMode"><option value="fixed">قيمة ثابتة (ل.س لكل مخالفة)</option><option value="percent">نسبة مئوية من قيمة المخالفة</option><option value="perThousand">بالألف من قيمة المخالفة</option></select></label>
+            <label for="customStampValue">القيمة<input id="customStampValue" type="number" min="0" step="0.001" inputmode="decimal" placeholder="أدخل القيمة"></label>
+            <button class="btn primary" id="addCustomStamp" type="button">إضافة طابع</button>
+          </div>
+          <div class="type-list" id="customStampList" style="margin-top:10px"></div>
+        </section>
+        <section class="settings-card">
+          <h3>تعريفات المعاملات والمخالفات</h3>
+          <p>لكل تعريف احفظ اسمًا وقيمة أساس اختيارية، ثم اربط الرسوم والطوابع المناسبة. يمكن تعديل التعريف أو حذفه نهائيًا؛ الإيصالات المحفوظة تبقى كما كانت.</p>
+          <button class="btn primary" id="addType" type="button">إضافة تعريف</button>
+          <div class="type-list" id="typeList" style="margin-top:12px"></div>
+        </section>
+      </div>
+      <div class="settings-footer">تُخزّن هذه النسخة على الجهاز الحالي باستخدام مساحة المتصفح المحلية. خذ نسخة احتياطية من البيانات إذا كنت ستغيّر الجهاز أو المتصفح.</div>
+    </div></article>
+  </section>
+</main>
+<div id="printSheet" class="print-sheet" aria-hidden="true"></div>
+
+<dialog class="modal" id="typeDialog">
+  <form method="dialog" id="typeForm" class="modal-content">
+    <div class="modal-head"><h2 id="typeDialogTitle">إضافة تعريف جديد</h2><button class="close-x" type="button" id="closeTypeDialog" aria-label="إغلاق">×</button></div>
+    <div class="modal-form">
+      <label>اسم المعاملة أو المخالفة<input id="typeName" type="text" required placeholder="مثال: مخالفة تنظيمية"></label>
+      <label>قيمة المخالفة الأساسية (اختيارية، ل.س)<input id="typeBase" type="number" min="0" step="1" placeholder="أدخل قيمة المخالفة الأساسية"></label>
+          <label class="checkline"><input id="typeHasSanad" type="checkbox"><span>يُحسب لهذا النوع طابع سند (مسودة ٢ بالألف)</span></label>
+          <div><strong>رسوم أو طوابع إضافية مرتبطة بهذا التعريف</strong><div id="customFeeRows" class="custom-fee-editor-list"></div><button class="btn small" id="addCustomFee" type="button">إضافة رسم أو طابع</button><small>تظهر مع هذا التعريف فقط، قبل الطابع المالي؛ وتُطبّق قيمها عند تفعيل المسودة من الإعدادات.</small></div>
+          <div><strong>الطوابع المخصصة من الإعدادات</strong><div class="fee-checkboxes" id="typeCustomStampChecks"></div><small>تظهر الطوابع المحددة لهذا التعريف فقط، قبل الطابع المالي.</small></div>
+          <div><strong>الرسوم والطوابع المرتبطة بهذا النوع</strong><div class="fee-checkboxes" id="typeFeeChecks"></div></div>
+    </div>
+    <div class="modal-actions"><button class="btn primary" id="saveType" type="button">حفظ التعريف</button><button class="btn" id="cancelType" type="button">إلغاء</button></div>
+  </form>
+</dialog>
+<dialog class="modal" id="detailDialog"><div class="modal-content"><div class="modal-head"><h2>تفاصيل الإيصال</h2><button class="close-x" type="button" id="closeDetail" aria-label="إغلاق">×</button></div><div id="detailContent"></div><div class="modal-actions"><button class="btn primary" id="detailPrint" type="button">طباعة هذه اللقطة</button><button class="btn" id="detailClose2" type="button">إغلاق</button></div></div></dialog>
+
+<script>
+'use strict';
+const STORE_KEY='daftar-jabi-local-v1';
+const FEE_META={schools:'رسم المدارس',local:'رسوم أو تكاليف محلية',war:'طابع المجهود الحربي',martyr:'طابع الشهيد',disability:'طابع إعاقة',financial:'الطابع المالي',receipt:'طابع الإيصال'};
+const DEFAULTS={settings:{collectorName:'',usdRate:null,draftEnabled:false,customStamps:[],rates:{school:10,local:10,localFixed:2,sanad:2,war:3,martyr:2,disability:1,financial:2,receiptLow:5,receiptMid:15,receiptHigh:20}},types:[],receipts:[]};
+let data=loadData(),activeSavedId=null,editingTypeId=null,wordsDirty=false,currentPrintRecord=null,currentDetailId=null,currentCurrency='SYP';
+const $=id=>document.getElementById(id);
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+const safeInt=v=>Math.max(0,Math.round(num(v)));
+const nf=new Intl.NumberFormat('ar-SY',{maximumFractionDigits:0});
+function fmt(v){return nf.format(safeInt(v))}
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function loadData(){try{const raw=JSON.parse(localStorage.getItem(STORE_KEY)||'{}'),saved=raw.settings||{};delete saved.validateBeforePrint;return{settings:{...DEFAULTS.settings,...saved,rates:{...DEFAULTS.settings.rates,...(saved.rates||{})},customStamps:Array.isArray(saved.customStamps)?saved.customStamps:[]},types:Array.isArray(raw.types)?raw.types:[],receipts:Array.isArray(raw.receipts)?raw.receipts:[]}}catch(e){return structuredClone(DEFAULTS)}}
+function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(data));return true}catch(e){alert('تعذر الحفظ في مساحة المتصفح. صدّر بياناتك أو أفرغ مساحة ثم أعد المحاولة.');return false}}
+function localDate(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function nextReceiptNumber(){let max=0;for(const r of data.receipts){const n=parseInt(String(r.receiptNo).replace(/\D/g,''),10);if(Number.isFinite(n))max=Math.max(max,n)}return String(max+1).padStart(7,'0')}
+function clone(v){return JSON.parse(JSON.stringify(v))}
+function underThousand(n){const ones=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'];const tens=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];const teens=['عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];const hundreds=['','مائة','مائتان','ثلاثمائة','أربعمائة','خمسمائة','ستمائة','سبعمائة','ثمانمائة','تسعمائة'];let h=Math.floor(n/100),r=n%100,parts=[];if(h)parts.push(hundreds[h]);if(r){if(r<10)parts.push(ones[r]);else if(r<20)parts.push(teens[r-10]);else{let u=r%10,t=Math.floor(r/10);parts.push(u?`${ones[u]} و${tens[t]}`:tens[t])}}return parts.join(' و')}
+function numberWords(n){n=safeInt(n);if(n===0)return'صفر';const scales=[['',''],['ألف','ألفان'],['مليون','مليونان'],['مليار','ملياران']];let groups=[],i=0;while(n>0&&i<scales.length){const g=n%1000;if(g){let part;if(i===0)part=underThousand(g);else if(g===1)part=scales[i][0];else if(g===2)part=scales[i][1];else if(g>=3&&g<=10)part=`${underThousand(g)} ${scales[i][0]}ات`;else part=`${underThousand(g)} ${scales[i][0]}`;groups.unshift(part)}n=Math.floor(n/1000);i++}return groups.join(' و')+' ليرة سورية فقط لا غير'}
+function feeEnabled(){return data.settings.draftEnabled===true}
+function selectedType(){return data.types.find(t=>t.id===$('violationType').value)||null}
+function customFeesFor(type){const list=Array.isArray(type?.customFees)?type.customFees:(type?.customFee?.enabled?[type.customFee]:[]);return list.filter(f=>f&&String(f.label||'').trim())}
+function customStampsFor(type){const ids=Array.isArray(type?.customStampIds)?type.customStampIds:[];return(data.settings.customStamps||[]).filter(stamp=>ids.includes(stamp.id))}
+function stampFormula(stamp){const value=decimalFmt(stamp.value);if(stamp.mode==='percent')return`نسبة ${value}٪ من قيمة المخالفة`;if(stamp.mode==='perThousand')return`${value} بالألف من قيمة المخالفة`;return`قيمة ثابتة ${value} ل.س لكل مخالفة`}
+function customStampAmount(stamp,base){const value=num(stamp.value);if(stamp.mode==='percent')return Math.ceil(base*value/100);if(stamp.mode==='perThousand')return Math.ceil(base*value/1000);return safeInt(value)}
+function autoFees(base,type){
+  const lines=[];
+  if(!type)return lines;
+  const active=feeEnabled(),r=data.settings.rates,q=1;
+  const add=(key,label,amount,kind='fee')=>{if(type.fees?.[key])lines.push({key,label,qty:q,unit:safeInt(amount),perItem:safeInt(amount),total:safeInt(amount),kind,draft:!active})};
+  customFeesFor(type).forEach((custom,index)=>{const amount=active?num(custom.unit):0;lines.push({key:`custom-${index+1}`,label:custom.label,qty:q,unit:safeInt(amount),perItem:safeInt(amount),total:safeInt(amount),kind:'fee',draft:!active,customStamp:true})});
+  customStampsFor(type).forEach(stamp=>{const amount=active?customStampAmount(stamp,base):0;lines.push({key:`stamp-${stamp.id}`,label:stamp.name,qty:q,unit:safeInt(amount),perItem:safeInt(amount),total:safeInt(amount),kind:'fee',draft:!active,customStamp:true,stampId:stamp.id})});
+  let sanad=0;
+  if(type.hasSanad){sanad=active?Math.ceil(base*num(r.sanad)/1000):0;lines.push({key:'sanad',label:'طابع سند',qty:q,unit:safeInt(sanad),perItem:safeInt(sanad),total:safeInt(sanad),kind:'fee',draft:!active,customStamp:true})}
+  add('financial',FEE_META.financial,active?num(r.financial):0);
+  if(type.fees?.receipt){const stamp=base>=5000?num(r.receiptHigh):base>=1000?num(r.receiptMid):base>=100?num(r.receiptLow):0;add('receipt',FEE_META.receipt,active?stamp:0)}
+  if(type.fees?.schools){const amount=active?Math.ceil((type.hasSanad?sanad:base)*num(r.school)/100):0;add('schools',FEE_META.schools,amount)}
+  if(type.fees?.local){const amount=active?(Math.ceil((type.hasSanad?sanad:base)*num(r.local)/100)+num(r.localFixed)):0;add('local',FEE_META.local,amount)}
+  for(const k of ['war','martyr','disability']){const amount=active?num(r[k]):0;add(k,FEE_META[k],amount)}
+  return lines;
+}
+function rateValue(){const r=Number(data.settings.usdRate);return Number.isFinite(r)&&r>0?r:0}
+function currencyInputValue(v){return Number(Number(v).toFixed(4)).toString()}
+function decimalFmt(v){return new Intl.NumberFormat('ar-SY',{maximumFractionDigits:4}).format(Number(v)||0)}
+function calculation(){const enteredBase=num($('baseAmount').value),currency=$('currency').value||'SYP',rate=currency==='USD'?rateValue():0,conversionValid=currency!=='USD'||rate>0,base=conversionValid?safeInt(currency==='USD'?enteredBase*rate:enteredBase):0,quantity=Math.max(1,Math.floor(num($('quantity').value)||1)),type=selectedType();let lines=[{key:'base',label:'قيمة المعاملة أو المخالفة',qty:quantity,unit:base,perItem:base,total:base*quantity,kind:'base'}];const computed=autoFees(base,type);for(const line of computed){line.qty=quantity;line.total=line.perItem*quantity;lines.push(line)}const perItem=lines.reduce((s,l)=>s+l.perItem,0),total=perItem*quantity;return{base,enteredBase,currency,rate,conversionValid,quantity,type,lines,perItem,total}}
+function rowInput(id,val,attrs=''){return `<input id="${id}" ${attrs} value="${escapeHTML(val)}">`}
+function renderFees(){
+  const c=calculation(),rows=[],linked=new Map(c.lines.filter(line=>line.kind!=='manual'&&line.key!=='base'&&!line.customStamp).map(line=>[line.key,line]));
+  rows.push('<table class="fee-table" aria-label="جدول تفاصيل الرسوم"><thead><tr><th scope="col">البند</th><th scope="col">قيمة الوحدة</th><th scope="col">العدد</th><th scope="col">الإجمالي</th></tr></thead><tbody>');
+  const baseEntered=$('baseAmount').value!==''&&c.conversionValid;
+  rows.push(`<tr><td><strong>قيمة المخالفة / الرسم الأساسي</strong></td><td>${baseEntered?`${fmt(c.base)} ل.س`:''}</td><td>${baseEntered?fmt(c.quantity):''}</td><td>${baseEntered?`${fmt(c.base*c.quantity)} ل.س`:''}</td></tr>`);
+  for(const line of c.lines.filter(item=>item.customStamp||item.key==='sanad'))rows.push(`<tr><td><strong>${escapeHTML(line.label)}</strong></td><td>${fmt(line.unit)} ل.س</td><td>${fmt(line.qty)}</td><td>${fmt(line.total)} ل.س</td></tr>`);
+  const catalog=[['financial',FEE_META.financial],['receipt',FEE_META.receipt],['schools',FEE_META.schools],['local',FEE_META.local],['war',FEE_META.war],['martyr',FEE_META.martyr],['disability',FEE_META.disability]];
+  for(const [key,label] of catalog){
+    const line=linked.get(key);
+    if(!line)continue;
+    rows.push(`<tr><td><strong>${escapeHTML(line.label)}</strong></td><td>${fmt(line.unit)} ل.س</td><td>${fmt(line.qty)}</td><td>${fmt(line.total)} ل.س</td></tr>`);
+  }
+  rows.push('</tbody></table>');
+  $('feeRows').innerHTML=rows.join('');
+}
+function updateTotals(updateWords=true){const c=calculation();$('totalNumeric').textContent=fmt(c.total);$('perItemTotal').textContent=`${fmt(c.perItem)} ل.س`;for(let i=1;i<=3;i++){const line=c.lines.find(x=>x.key===`manual${i}`);const cell=document.querySelector(`[data-manual-total="${i}"]`);if(cell){const visible=Boolean($(`manualName${i}`)?.value.trim()||$(`manualAmount${i}`)?.value);cell.textContent=visible?`${fmt(line?.total||0)} ل.س`:''}}if(updateWords&&!wordsDirty)$('totalWords').value=numberWords(c.total)}
+function renderFeesAndTotal(updateWords=true){renderFees();updateTotals(updateWords)}
+function populateTypeSelect(keep=true){const previous=keep?$('violationType').value:'';$('violationType').innerHTML='<option value="">اختر النوع</option>'+data.types.map(t=>`<option value="${escapeHTML(t.id)}">${escapeHTML(t.name)}</option>`).join('');if(data.types.some(t=>t.id===previous))$('violationType').value=previous;updateTypeHint()}
+function updateTypeHint(){}
+function updateCurrencyUI(){const currency=$('currency')?.value||'SYP',raw=$('baseAmount')?.value||'',note=$('currencyConversion');if(!note)return;$('amountCurrencyUnit').textContent=currency==='USD'?'دولار أمريكي':'ل.س';note.classList.remove('error');if(currency!=='USD'){note.textContent='';return}const rate=rateValue();if(!rate){note.textContent='لا يوجد سعر صرف محفوظ. أضفه يدويًا من الإعدادات لاستخدام الدولار.';note.classList.add('error');return}if(raw===''){note.textContent=`سعر التحويل المحفوظ: 1 دولار = ${decimalFmt(rate)} ل.س. تُحسب الرسوم بعد التحويل.`;return}const c=calculation();note.textContent=`بعد التحويل: ${decimalFmt(c.enteredBase)} دولار × ${decimalFmt(rate)} = ${fmt(c.base)} ل.س.`}
+function currencyChanged(){const next=$('currency').value,raw=num($('baseAmount').value),rate=rateValue();if(raw!==0&&!rate){$('currency').value=currentCurrency;alert('أدخل سعر الصرف يدويًا من الإعدادات أولًا لتبديل العملة مع الاحتفاظ بقيمة الأساس.');return}if(raw!==0&&rate){const localAmount=currentCurrency==='USD'?raw*rate:raw,nextAmount=next==='USD'?localAmount/rate:localAmount;$('baseAmount').value=next==='USD'?currencyInputValue(nextAmount):String(Math.round(nextAmount))}currentCurrency=next;wordsDirty=false;updateCurrencyUI();renderFeesAndTotal(true)}
+function bindUsdSetting(){$('currency').addEventListener('change',currencyChanged);$('baseAmount').addEventListener('input',updateCurrencyUI);$('settingsUsdRate').addEventListener('input',e=>{data.settings.usdRate=e.target.value===''?null:num(e.target.value);persist();updateCurrencyUI();wordsDirty=false;renderFeesAndTotal(true)})}
+function syncUsdSetting(){$('settingsUsdRate').value=data.settings.usdRate??''}
+function selectType(){const t=selectedType();if(t){if(t.base!==null&&t.base!==undefined&&t.base!=='')$('baseAmount').value=$('currency').value==='USD'?(rateValue()?currencyInputValue(Number(t.base)/rateValue()):''):t.base;else $('baseAmount').value=''}updateCurrencyUI();updateTypeHint();wordsDirty=false;renderFeesAndTotal(true)}
+function setTab(name){document.querySelectorAll('.tab-button').forEach(b=>{const on=b.dataset.tab===name;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.querySelectorAll('.tab-view').forEach(v=>v.classList.toggle('active',v.id===`${name}-view`));$('page-caption').textContent=name==='new'?'إيصال جديد':name==='archive'?'الأرشيف':'الإعدادات';if(name==='archive')renderArchive();if(name==='settings'){syncSettings();syncUsdSetting();renderTypes()}}
+function newReceipt(){activeSavedId=null;wordsDirty=false;currentCurrency='SYP';$('receiptNo').value=nextReceiptNumber();$('receiptDate').value=localDate();$('taxpayer').value='';$('collector').value=data.settings.collectorName||'';$('unitName').value='';$('violationType').value='';$('currency').value='SYP';$('baseAmount').value='';$('quantity').value='1';$('totalWords').value=numberWords(0);updateCurrencyUI();renderFeesAndTotal(true);setTab('new')}
+function makeSnapshot(){const c=calculation(),t=c.type;return{id:activeSavedId||`r-${Date.now()}-${Math.random().toString(16).slice(2,8)}`,receiptNo:$('receiptNo').value.trim(),date:$('receiptDate').value,taxpayer:$('taxpayer').value.trim(),collector:$('collector').value.trim(),unitName:$('unitName').value.trim(),typeId:t?.id||'',typeName:t?.name||'',base:c.base,enteredBase:c.enteredBase,currency:c.currency,exchangeRate:c.currency==='USD'?c.rate:null,quantity:c.quantity,lines:clone(c.lines),perItem:c.perItem,total:c.total,words:$('totalWords').value.trim(),savedAt:new Date().toISOString(),calculationDraftEnabled:feeEnabled(),rateSnapshot:clone(data.settings.rates)}}
+function saveReceipt(){if(!calculation().conversionValid){alert('لا يمكن حفظ الإيصال بالدولار قبل إدخال سعر الصرف يدويًا في الإعدادات.');return null}const record=makeSnapshot(),index=data.receipts.findIndex(r=>r.id===record.id);if(index>=0)data.receipts[index]=record;else data.receipts.unshift(record);activeSavedId=record.id;if(!persist())return null;renderArchive();return record}
+function printReceipt(record){currentPrintRecord=clone(record);renderPrintSheet(currentPrintRecord);window.print()}
+function printCurrencyDetails(r){return r.currency==='USD'?`<div class="print-cell"><strong>المبلغ المدخل بالدولار</strong>${decimalFmt(r.enteredBase)} دولار</div><div class="print-cell"><strong>سعر الصرف المعتمد</strong>1 دولار = ${decimalFmt(r.exchangeRate)} ل.س</div>`:''}
+function renderPrintSheet(r){const lines=(r.lines||[]).map(l=>`<tr><td>${escapeHTML(l.label)}</td><td>${fmt(l.unit)} ل.س</td><td>${fmt(l.qty)}</td><td>${fmt(l.total)} ل.س</td></tr>`).join('');const unit=r.unitName&&String(r.unitName).trim()?`<div class="print-cell"><strong>اسم الوحدة</strong>${escapeHTML(r.unitName)}</div>`:'';$('printSheet').innerHTML=`<div class="print-head"><img src="assets/syria-emblem.svg" alt="النسر السوري"><div class="print-title">إيصال الرسوم والتكاليف</div><div class="print-inst"><strong>الجمهورية العربية السورية</strong><span>وزارة الإدارة المحلية والبيئة</span><span>بلدية رأس الحصن</span></div></div><div class="print-grid"><div class="print-cell"><strong>رقم الإيصال</strong>${escapeHTML(r.receiptNo)}</div><div class="print-cell"><strong>تاريخ الإيصال</strong>${escapeHTML(r.date)}</div><div class="print-cell"><strong>اسم المكلف</strong>${escapeHTML(r.taxpayer)}</div>${unit}<div class="print-cell"><strong>اسم الجابي</strong>${escapeHTML(r.collector)}</div><div class="print-cell"><strong>نوع المخالفة أو التكليف</strong>${escapeHTML(r.typeName||'إدخال يدوي')}</div><div class="print-cell"><strong>عدد المخالفات</strong>${fmt(r.quantity)}</div>${printCurrencyDetails(r)}<div class="print-cell"><strong>${r.currency==='USD'?'قيمة الأساس لكل معاملة بعد التحويل':'قيمة الأساس لكل معاملة'}</strong>${fmt(r.base)} ل.س</div></div><div class="print-fees"><h3>تفاصيل الرسوم والتكاليف</h3><table class="print-fee-table"><thead><tr><th>البند</th><th>قيمة الوحدة</th><th>العدد</th><th>الإجمالي</th></tr></thead><tbody>${lines}</tbody></table></div><div class="print-total"><strong>المجموع بالأرقام:</strong> ${fmt(r.total)} ل.س<br><strong>المجموع كتابة:</strong> ${escapeHTML(r.words)}</div>${r.calculationDraftEnabled?'<div class="draft-print-note">تنبيه: احتوى هذا الإيصال على قواعد حسابية مسودة غير مثبتة بقرار رسمي. تحقّق من التعرفة قبل الاعتماد للتحصيل.</div>':''}<div class="print-sign"><span>توقيع الجابي: __________________</span><span>توقيع المكلف: __________________</span></div>`}
+function printCurrentReceipt(){if(!calculation().conversionValid){alert('لا يمكن طباعة الإيصال بالدولار قبل إدخال سعر الصرف يدويًا في الإعدادات.');return}printReceipt(makeSnapshot())}
+function renderArchive(){const query=($('archiveSearch')?.value||'').trim().toLocaleLowerCase('ar');const all=data.receipts;const filtered=all.filter(r=>!query||[r.receiptNo,r.date,r.taxpayer,r.unitName,r.typeName,r.collector].some(v=>String(v||'').toLocaleLowerCase('ar').includes(query)));$('archiveCount').textContent=`${fmt(filtered.length)} ${filtered.length===1?'إيصال':'إيصالات'}`;$('archiveRows').innerHTML=filtered.length?filtered.map(r=>`<tr><td data-label="رقم الإيصال">${escapeHTML(r.receiptNo)}</td><td data-label="التاريخ">${escapeHTML(r.date)}</td><td data-label="المكلف"><strong>${escapeHTML(r.taxpayer||'—')}</strong>${r.unitName?`<span class="archive-person-extra">اسم الوحدة: ${escapeHTML(r.unitName)}</span>`:''}</td><td data-label="نوع الرسم">${escapeHTML(r.typeName||'—')}</td><td data-label="الإجمالي">${fmt(r.total)} ل.س</td><td data-label="الإجراء"><div class="archive-actions"><button class="btn small" data-view="${escapeHTML(r.id)}">عرض</button><button class="btn small" data-print="${escapeHTML(r.id)}">طباعة</button><button class="btn small danger" data-delete="${escapeHTML(r.id)}">حذف</button></div></td></tr>`).join(''):'<tr><td colspan="6" class="archive-empty">لا توجد إيصالات مطابقة. احفظ إيصالًا جديدًا ليظهر هنا.</td></tr>';const total=all.reduce((s,r)=>s+num(r.total),0);$('archiveTotal').textContent=`${fmt(total)} ل.س`;}
+function openDetails(id){const r=data.receipts.find(x=>x.id===id);if(!r)return;currentDetailId=id;const cells=[['رقم الإيصال',r.receiptNo],['تاريخ الإيصال',r.date],['اسم المكلف',r.taxpayer],['اسم الوحدة',r.unitName||'—'],['اسم الجابي',r.collector],['نوع المخالفة أو التكليف',r.typeName||'إدخال يدوي'],['عدد المخالفات',fmt(r.quantity)],...(r.currency==='USD'?[['المبلغ المدخل',`${decimalFmt(r.enteredBase)} دولار`],['سعر الصرف',`1 دولار = ${decimalFmt(r.exchangeRate)} ل.س`],['قيمة الأساس بعد التحويل',`${fmt(r.base)} ل.س`]]:[]),['المجموع',`${fmt(r.total)} ل.س`]];$('detailContent').innerHTML=`<div class="detail-grid">${cells.map(([a,b])=>`<div class="detail-cell"><small>${escapeHTML(a)}</small><strong>${escapeHTML(b)}</strong></div>`).join('')}</div><div class="detail-fees">${(r.lines||[]).map(l=>`<div class="detail-fee-line"><strong>${escapeHTML(l.label)}</strong> — ${fmt(l.total)} ل.س</div>`).join('')}</div><p><strong>المجموع كتابة:</strong> ${escapeHTML(r.words)}</p>`;$('detailDialog').showModal()}
+function currentCustomFeeRows(){return[...$('customFeeRows').querySelectorAll('[data-custom-fee-row]')].map(row=>({label:row.querySelector('[data-custom-label]').value,unit:row.querySelector('[data-custom-unit]').value}))}
+function renderCustomFeeEditors(fees=[]){$('customFeeRows').innerHTML=fees.map((fee,index)=>`<div class="custom-fee-editor-row" data-custom-fee-row><label>اسم الرسم أو الطابع<input type="text" data-custom-label value="${escapeHTML(fee.label||'')}" placeholder="مثال: رسم إضافي أو طابع خاص"></label><label>القيمة لكل مخالفة (ل.س)<input type="number" min="0" step="1" data-custom-unit value="${escapeHTML(fee.unit??'')}" placeholder="القيمة"></label><button class="btn small danger" type="button" data-remove-custom-fee="${index}">حذف</button></div>`).join('')}
+function renderTypes(){const el=$('typeList');if(!data.types.length){el.innerHTML='<div class="archive-empty">لا توجد تعريفات محفوظة بعد. أضف تعريفًا لملء قيم الأساس والرسوم تلقائيًا.</div>';return}el.innerHTML=data.types.map(t=>{const tags=[];if(t.hasSanad)tags.push('طابع سند');for(const custom of customFeesFor(t))tags.push(`${custom.label} — ${fmt(custom.unit)} ل.س`);for(const stamp of customStampsFor(t))tags.push(`${stamp.name} — ${stampFormula(stamp)}`);for(const[k,label]of Object.entries(FEE_META))if(t.fees?.[k])tags.push(label);return `<div class="type-item"><div><strong>${escapeHTML(t.name)}</strong><div class="type-meta">قيمة الأساس: ${t.base===null||t.base===undefined||t.base===''?'غير محددة':fmt(t.base)+' ل.س'}</div><div class="type-tags">${tags.length?tags.map(x=>`<span class="tag">${escapeHTML(x)}</span>`).join(''):'<span class="tag">لا رسوم مرتبطة</span>'}</div></div><div class="type-actions"><button class="btn small" data-edit-type="${escapeHTML(t.id)}">تعديل</button><button class="btn small danger" data-delete-type="${escapeHTML(t.id)}">حذف نهائي</button></div></div>`}).join('')}
+function syncSettings(){const s=data.settings,r=s.rates;$('settingsCollector').value=s.collectorName||'';$('draftEnabled').checked=!!s.draftEnabled;$('rateSchool').value=r.school;$('rateLocal').value=r.local;$('localFixed').value=r.localFixed;$('sanadRate').value=r.sanad;$('warFee').value=r.war;$('martyrFee').value=r.martyr;$('disabilityFee').value=r.disability;$('financialFee').value=r.financial;$('receiptStampLow').value=r.receiptLow;$('receiptStampMid').value=r.receiptMid;$('receiptStampHigh').value=r.receiptHigh;renderCustomStampsSettings()}
+function openTypeDialog(type=null){editingTypeId=type?.id||null;$('typeDialogTitle').textContent=type?'تعديل تعريف المعاملة':'إضافة تعريف جديد';$('typeName').value=type?.name||'';$('typeBase').value=type?.base??'';$('typeHasSanad').checked=!!type?.hasSanad;$('typeFeeChecks').innerHTML=Object.entries(FEE_META).map(([key,label])=>`<label><input type="checkbox" data-fee-key="${key}" ${(type?.fees?.[key]?'checked':'')}>${label}</label>`).join('');const linkedIds=Array.isArray(type?.customStampIds)?type.customStampIds:[];$('typeCustomStampChecks').innerHTML=data.settings.customStamps.length?data.settings.customStamps.map(stamp=>`<label><input type="checkbox" data-custom-stamp-id="${escapeHTML(stamp.id)}" ${linkedIds.includes(stamp.id)?'checked':''}>${escapeHTML(stamp.name)} — ${escapeHTML(stampFormula(stamp))}</label>`).join(''):'<span class="type-meta">لا توجد طوابع مخصصة؛ أضف طابعًا من الإعدادات أولًا.</span>';renderCustomFeeEditors(customFeesFor(type));$('addCustomFee').onclick=()=>{const fees=currentCustomFeeRows();fees.push({label:'',unit:''});renderCustomFeeEditors(fees)};$('customFeeRows').onclick=e=>{const remove=e.target.closest('[data-remove-custom-fee]');if(!remove)return;const fees=currentCustomFeeRows();fees.splice(Number(remove.dataset.removeCustomFee),1);renderCustomFeeEditors(fees)};$('typeDialog').showModal();$('typeName').focus()}
+function saveType(){const name=$('typeName').value.trim();if(!name){alert('أدخل اسم التعريف.');$('typeName').focus();return}const customFees=[];for(const row of $('customFeeRows').querySelectorAll('[data-custom-fee-row]')){const label=row.querySelector('[data-custom-label]').value.trim(),unit=row.querySelector('[data-custom-unit]').value;if(!label||unit===''){alert('أكمل اسم وقيمة كل رسم أو طابع إضافي، أو احذف السطر الفارغ.');return}customFees.push({label,unit:safeInt(unit)})}const base=$('typeBase').value===''?null:safeInt($('typeBase').value),fees={};document.querySelectorAll('[data-fee-key]').forEach(el=>fees[el.dataset.feeKey]=el.checked);const customStampIds=[...$('typeCustomStampChecks').querySelectorAll('[data-custom-stamp-id]:checked')].map(el=>el.dataset.customStampId);const item={id:editingTypeId||`t-${Date.now()}-${Math.random().toString(16).slice(2,6)}`,name,base,hasSanad:$('typeHasSanad').checked,customFees,customStampIds,fees};const index=data.types.findIndex(t=>t.id===item.id);if(index>=0)data.types[index]=item;else data.types.push(item);persist();$('typeDialog').close();populateTypeSelect();renderTypes();renderCustomStampsSettings();renderFeesAndTotal(true)}
+function bindSettings(){ $('settingsCollector').addEventListener('input',e=>{const old=data.settings.collectorName;data.settings.collectorName=e.target.value;if(!$('collector').value||$('collector').value===old)$('collector').value=e.target.value;persist()});$('draftEnabled').addEventListener('change',e=>{data.settings.draftEnabled=e.target.checked;persist();updateTypeHint();renderFeesAndTotal(true)});const map={rateSchool:'school',rateLocal:'local',localFixed:'localFixed',sanadRate:'sanad',warFee:'war',martyrFee:'martyr',disabilityFee:'disability',financialFee:'financial',receiptStampLow:'receiptLow',receiptStampMid:'receiptMid',receiptStampHigh:'receiptHigh'};for(const[id,key]of Object.entries(map))$(id).addEventListener('input',e=>{data.settings.rates[key]=num(e.target.value);persist();renderFeesAndTotal(true)});$('addType').addEventListener('click',()=>openTypeDialog());$('saveType').addEventListener('click',saveType);$('closeTypeDialog').addEventListener('click',()=>$('typeDialog').close());$('cancelType').addEventListener('click',()=>$('typeDialog').close());$('typeList').addEventListener('click',e=>{const edit=e.target.closest('[data-edit-type]');if(edit){const t=data.types.find(x=>x.id===edit.dataset.editType);if(t)openTypeDialog(t);return}const del=e.target.closest('[data-delete-type]');if(del){const t=data.types.find(x=>x.id===del.dataset.deleteType);if(t&&confirm(`حذف تعريف «${t.name}» نهائيًا؟ لن تتأثر الإيصالات المحفوظة.`)){data.types=data.types.filter(x=>x.id!==t.id);persist();populateTypeSelect();renderTypes();renderFeesAndTotal(true)}}})}
+function init(){document.querySelectorAll('.tab-button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));populateTypeSelect(false);bindSettings();bindUsdSetting();syncUsdSetting();$('receiptNo').value=nextReceiptNumber();$('receiptDate').value=localDate();$('collector').value=data.settings.collectorName||'';$('quantity').value='1';$('totalWords').value=numberWords(0);updateCurrencyUI();renderFeesAndTotal(true);
+$('violationType').addEventListener('change',selectType);$('baseAmount').addEventListener('input',()=>{wordsDirty=false;renderFeesAndTotal(true)});$('quantity').addEventListener('input',()=>{wordsDirty=false;renderFeesAndTotal(true)});$('feeRows').addEventListener('input',e=>{if(e.target.matches('input[id^="manual"]'))updateTotals(true)});$('totalWords').addEventListener('input',()=>{wordsDirty=true});$('refreshWords').addEventListener('click',()=>{wordsDirty=false;$('totalWords').value=numberWords(calculation().total)});$('saveReceiptButton').addEventListener('click',saveReceipt);$('printReceiptButton').addEventListener('click',printCurrentReceipt);$('newReceipt').addEventListener('click',newReceipt);$('archiveSearch').addEventListener('input',renderArchive);$('archiveRows').addEventListener('click',e=>{const view=e.target.closest('[data-view]');if(view){openDetails(view.dataset.view);return}const print=e.target.closest('[data-print]');if(print){const r=data.receipts.find(x=>x.id===print.dataset.print);if(r)printReceipt(r);return}const del=e.target.closest('[data-delete]');if(del){const r=data.receipts.find(x=>x.id===del.dataset.delete);if(r&&confirm(`حذف الإيصال رقم ${r.receiptNo} نهائيًا؟`)){data.receipts=data.receipts.filter(x=>x.id!==r.id);persist();renderArchive()}}});$('closeDetail').addEventListener('click',()=>$('detailDialog').close());$('detailClose2').addEventListener('click',()=>$('detailDialog').close());$('detailPrint').addEventListener('click',()=>{const r=data.receipts.find(x=>x.id===currentDetailId);if(r){$('detailDialog').close();printReceipt(r)}});
+$('typeDialog').addEventListener('click',e=>{if(e.target===$('typeDialog'))$('typeDialog').close()});syncSettings();renderArchive();}
+function renderCustomStampsSettings(){const el=$('customStampList');if(!el)return;const stamps=data.settings.customStamps||[];el.innerHTML=stamps.length?stamps.map(stamp=>{const linked=data.types.filter(type=>(type.customStampIds||[]).includes(stamp.id)).length;return `<div class="type-item"><div><strong>${escapeHTML(stamp.name)}</strong><div class="type-meta">${escapeHTML(stampFormula(stamp))} — مسودة غير معتمدة</div><div class="type-meta">مرتبطة بـ ${fmt(linked)} ${linked===1?'تعريف':'تعريفات'}</div></div><div class="type-actions"><button class="btn small danger" type="button" data-delete-custom-stamp="${escapeHTML(stamp.id)}">حذف الطابع</button></div></div>`}).join(''):'<div class="archive-empty">لا توجد طوابع مخصصة بعد.</div>'}
+function addCustomStamp(){const name=$('customStampName').value.trim(),mode=$('customStampMode').value,raw=$('customStampValue').value,value=Number(raw);if(!name){alert('أدخل اسم الطابع.');$('customStampName').focus();return}if(raw===''||!Number.isFinite(value)||value<0){alert('أدخل قيمة رقمية صحيحة وغير سالبة للطابع.');$('customStampValue').focus();return}const id=`cs-${Date.now()}-${Math.random().toString(16).slice(2,8)}`;data.settings.customStamps.push({id,name,mode,value});if(!persist())return;$('customStampName').value='';$('customStampValue').value='';renderCustomStampsSettings();renderTypes();renderFeesAndTotal(true)}
+function deleteCustomStamp(id){const stamp=data.settings.customStamps.find(item=>item.id===id);if(!stamp)return;if(!confirm(`حذف الطابع «${stamp.name}» من الإعدادات وفك ربطه بالتعريفات؟ ستبقى الإيصالات المحفوظة كما هي.`))return;data.settings.customStamps=data.settings.customStamps.filter(item=>item.id!==id);data.types=data.types.map(type=>({...type,customStampIds:(type.customStampIds||[]).filter(stampId=>stampId!==id)}));if(!persist())return;renderCustomStampsSettings();renderTypes();populateTypeSelect();renderFeesAndTotal(true)}
+function bindCustomStamps(){$('addCustomStamp').addEventListener('click',addCustomStamp);$('customStampList').addEventListener('click',e=>{const button=e.target.closest('[data-delete-custom-stamp]');if(button)deleteCustomStamp(button.dataset.deleteCustomStamp)})}
+document.addEventListener('DOMContentLoaded',init);
+document.addEventListener('DOMContentLoaded',bindCustomStamps);
+</script>
+</body>
+</html>
