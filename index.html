@@ -383,6 +383,51 @@ main{max-width:1050px;margin:0 auto;padding:0}
   .type-meta{font-size:10px}
   .tag{font-size:10px;padding:2px 7px}
 }
+
+/* تبويبات داخلية واضحة للإعدادات، مستقلة عن أقسام التطبيق الرئيسية. */
+.settings-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 14px;padding:5px;background:linear-gradient(180deg,#f2f6f3,#e6eee8);border:1px solid #d8e2db;border-radius:11px}
+.settings-tab{display:flex;align-items:center;justify-content:center;min-width:0;min-height:42px;padding:8px 7px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--green);font-size:14px;font-weight:800;line-height:1.25;text-align:center;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
+.settings-tab:hover{background:rgba(255,255,255,.7)}
+.settings-tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 3px 8px rgba(18,63,53,.16)}
+.settings-panel[hidden]{display:none!important}
+.settings-panel .settings-grid{grid-template-columns:minmax(0,1fr)}
+.settings-panel .settings-card{border-radius:12px;padding:clamp(14px,2vw,20px)}
+@media(max-width:640px){
+  body{line-height:1.22}
+  .topbar{padding:8px 42px 8px 7px}
+  .legacy-title{gap:6px;margin:3px 0}
+  .legacy-title img{width:32px;height:30px}
+  .legacy-title h1{font-size:21px;line-height:1.1}
+  .topbar p{font-size:11px;line-height:1.15;margin:2px}
+  .tabs{margin:5px auto 6px;padding:3px;gap:4px}
+  .tab-button{padding:6px 3px;font-size:12px;line-height:1.15}
+  .panel{padding:5px 5px}
+  .section-heading{margin:2px 0 5px;padding-bottom:4px}
+  .fields-grid,.identity-fields{gap:5px 6px}
+  .transaction-fields{gap:5px 6px;margin:5px 0 0}
+  .field-card{padding:4px 6px}
+  .field-card label{font-size:10.5px;line-height:1.1;margin-bottom:1px}
+  .field-card input,.field-card select{height:30px;padding:3px 5px;font-size:13px;line-height:1.1}
+  .fee-list-wrap{margin-top:4px;overflow:hidden}
+  .fee-table{font-size:10px;line-height:1.08}
+  .fee-table th,.fee-table td{padding:2px 3px;line-height:1.08}
+  .fee-table th,.fee-table td strong{font-size:10px}
+  .fee-table th:nth-child(1),.fee-table td:nth-child(1){width:42%}
+  .fee-table th:nth-child(2),.fee-table td:nth-child(2){width:20%}
+  .fee-table th:nth-child(3),.fee-table td:nth-child(3){width:12%}
+  .fee-table th:nth-child(4),.fee-table td:nth-child(4){width:26%}
+  .fee-table-input{height:23px;min-height:23px;padding:2px 3px;font-size:10px}
+  .total{padding:5px 6px;margin-top:5px;column-gap:4px;row-gap:3px;line-height:1.1}
+  .legacy-total-amount{font-size:21px;line-height:1.05}
+  .legacy-words{gap:4px;margin-top:4px;padding-top:4px}
+  .legacy-words textarea{height:26px;min-height:26px;padding:3px;font-size:11px}
+  .actions{gap:5px;margin-top:5px}
+  .actions .btn{height:30px;min-height:30px;padding:5px;font-size:11px}
+  .settings-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:8px 0 10px;padding:4px;border-radius:9px}
+  .settings-tab{min-height:36px;padding:6px 4px;font-size:12px;line-height:1.2}
+  .settings-panel .settings-card{padding:10px;border-radius:8px}
+}
+
 </style>
 <meta name="theme-color" content="#174f40">
 <link rel="manifest" href="manifest.webmanifest">
@@ -447,21 +492,35 @@ main{max-width:1050px;margin:0 auto;padding:0}
 
   <section class="tab-view" id="settings-view" aria-label="الإعدادات">
     <article class="panel"><div class="panel-top"></div><div class="card-inner">
-      <div class="view-title"><div><h1>الإعدادات</h1><p>إدارة الجابي والتعريفات والرسوم المرتبطة.</p></div></div>
-      <div class="settings-grid">
-        <section class="settings-card">
-          <h2>بيانات الجابي</h2>
+      <div class="view-title"><div><h1>الإعدادات</h1><p>إعدادات مرتبة في أقسام مستقلة لتسهيل الوصول والتعديل.</p></div></div>
+      <div class="settings-tabs" role="tablist" aria-label="أقسام الإعدادات">
+        <button class="settings-tab" id="settings-tab-collector" type="button" role="tab" aria-selected="true" aria-controls="settings-panel-collector" tabindex="0" data-settings-tab="collector">بيانات الجابي والوحدة</button>
+        <button class="settings-tab" id="settings-tab-fees" type="button" role="tab" aria-selected="false" aria-controls="settings-panel-fees" tabindex="-1" data-settings-tab="fees">الرسوم والطوابع</button>
+        <button class="settings-tab" id="settings-tab-sync" type="button" role="tab" aria-selected="false" aria-controls="settings-panel-sync" tabindex="-1" data-settings-tab="sync">المزامنة</button>
+        <button class="settings-tab" id="settings-tab-types" type="button" role="tab" aria-selected="false" aria-controls="settings-panel-types" tabindex="-1" data-settings-tab="types">المخالفات والتعريفات</button>
+      </div>
+      <section class="settings-panel" id="settings-panel-collector" role="tabpanel" aria-labelledby="settings-tab-collector" tabindex="0">
+        <div class="settings-grid"><section class="settings-card">
+          <h2>بيانات الجابي واسم الوحدة</h2>
           <div class="setting-row"><label for="settingsCollector">اسم الجابي الافتراضي</label><input id="settingsCollector" type="text" placeholder="أدخل اسم الجابي"></div>
           <div class="setting-row"><label for="settingsUnitName">اسم الوحدة الافتراضي</label><input id="settingsUnitName" type="text" placeholder="أدخل اسم الوحدة"></div>
           <h3>العملة والتحويل</h3>
           <p>أدخل يدويًا سعر الصرف المعتمد لليرة السورية الجديدة لكل دولار. لا يُستخدم أي سعر تلقائي.</p>
           <div class="setting-row"><label for="settingsUsdRate">سعر الدولار الواحد بالليرة السورية الجديدة</label><input id="settingsUsdRate" type="number" min="0" step="0.0001" inputmode="decimal" placeholder="أدخل السعر يدويًا"></div>
-          <h3>قواعد الرسوم والطوابع</h3>
-      <div class="setting-row"><label for="draftEnabled">تفعيل قواعد المسودة في الحساب</label><label class="toggle"><input id="draftEnabled" type="checkbox"><span>تفعيل</span></label></div>
+        </section></div>
+      </section>
+      <section class="settings-panel" id="settings-panel-fees" role="tabpanel" aria-labelledby="settings-tab-fees" tabindex="0" hidden>
+        <div class="settings-grid"><section class="settings-card">
+          <h2>الرسوم والطوابع</h2>
+          <div class="setting-row"><label for="draftEnabled">تفعيل قواعد المسودة في الحساب</label><label class="toggle"><input id="draftEnabled" type="checkbox"><span>تفعيل</span></label></div>
+          <h3>رسوم المدارس والتكاليف المحلية</h3>
           <div class="fee-def-list">
             <div class="setting-row"><label for="rateSchool">أساس رسوم المدارس (من الأساس أو طابع سند)</label><div class="rate-control"><input id="rateSchool" type="number" min="0" step="0.1"><select id="rateSchoolMode" aria-label="طريقة حساب رسوم المدارس"><option value="" selected disabled>اختر الأساس</option><option value="percent">نسبة مئوية</option><option value="perThousand">نسبة ألفية</option></select></div></div>
             <div class="setting-row"><label for="rateLocal">أساس الرسوم المحلية (من الأساس أو طابع سند)</label><div class="rate-control"><input id="rateLocal" type="number" min="0" step="0.1"><select id="rateLocalMode" aria-label="طريقة حساب الرسوم المحلية"><option value="" selected disabled>اختر الأساس</option><option value="percent">نسبة مئوية</option><option value="perThousand">نسبة ألفية</option></select></div></div>
             <div class="setting-row"><label for="localFixed">تكاليف محلية ثابتة (ل.س)</label><input id="localFixed" type="number" min="0" step="1"></div>
+          </div>
+          <h3>الطوابع الثابتة وطابع السند</h3>
+          <div class="fee-def-list">
             <div class="setting-row"><label for="sanadRate">طابع سند (بالألف)</label><input id="sanadRate" type="number" min="0" step="0.1"></div>
             <div class="setting-row"><label for="warFee">طابع المجهود الحربي (ل.س)</label><input id="warFee" type="number" min="0" step="1"></div>
             <div class="setting-row"><label for="martyrFee">طابع الشهيد (ل.س)</label><input id="martyrFee" type="number" min="0" step="1"></div>
@@ -483,22 +542,26 @@ main{max-width:1050px;margin:0 auto;padding:0}
             <button class="btn primary" id="addCustomStamp" type="button">إضافة طابع</button>
           </div>
           <div class="type-list" id="customStampList" style="margin-top:10px"></div>
-        </section>
-        <section class="settings-card sync-card" aria-labelledby="syncHeading">
+        </section></div>
+      </section>
+      <section class="settings-panel" id="settings-panel-sync" role="tabpanel" aria-labelledby="settings-tab-sync" tabindex="0" hidden>
+        <div class="settings-grid"><section class="settings-card sync-card" aria-labelledby="syncHeading">
           <h2 id="syncHeading">مزامنة الأرشيف الخاصة (اختيارية)</h2>
           <p>تُحفظ نسخة محلية دائمًا. عند تسجيل الدخول تُزامَن الإعدادات والتعريفات والأرشيف مع حسابك الخاص عبر Supabase؛ لا تُرفع البيانات دون تسجيل دخول.</p>
           <div id="syncStatus" class="sync-status" data-state="idle" role="status" aria-live="polite"><span class="sync-dot"></span><span id="syncStatusText">غير متصل — البيانات محفوظة محليًا</span></div>
           <div class="sync-form"><label>البريد الإلكتروني<input id="syncEmail" type="email" autocomplete="username" placeholder="name@example.com"></label><label>كلمة المرور<input id="syncPassword" type="password" autocomplete="current-password" placeholder="••••••••"></label><button class="btn primary" id="syncLogin" type="button">تسجيل الدخول والمزامنة</button></div>
           <div class="sync-actions"><button class="btn small" id="syncRetry" type="button" disabled>إعادة المحاولة</button><button class="btn small" id="syncLogout" type="button" hidden>تسجيل الخروج (تبقى النسخة المحلية)</button></div>
           <div id="syncConflict" class="sync-conflict" role="alert"><strong>تعارض: توجد نسخة محلية ونسخة سحابية مختلفة.</strong><span>اختر بوضوح: الاحتفاظ بالنسخة المحلية ورفعها، أو استعادة النسخة السحابية. تُحفظ نسخة احتياطية من الطرفين قبل الاختيار.</span><div class="sync-actions"><button class="btn small gold" id="syncUseLocal" type="button">استخدام المحلية ورفعها</button><button class="btn small" id="syncUseRemote" type="button">استعادة السحابية</button></div></div>
-        </section>
-          <section class="settings-card">
-            <h3>تعريفات المعاملات والمخالفات</h3>
-            <p>لكل تعريف احفظ اسمًا وقيمة أساس اختيارية، ثم اربط الرسوم والطوابع المناسبة. يمكن تعديل التعريف أو حذفه نهائيًا؛ الإيصالات المحفوظة تبقى كما كانت.</p>
-            <button class="btn primary" id="addType" type="button">إضافة مخالفة</button>
+        </section></div>
+      </section>
+      <section class="settings-panel" id="settings-panel-types" role="tabpanel" aria-labelledby="settings-tab-types" tabindex="0" hidden>
+        <div class="settings-grid"><section class="settings-card">
+          <h2>تعريفات المعاملات والمخالفات</h2>
+          <p>لكل تعريف احفظ اسمًا وقيمة أساس اختيارية، ثم اربط الرسوم والطوابع المناسبة. يمكن تعديل التعريف أو حذفه نهائيًا؛ الإيصالات المحفوظة تبقى كما كانت.</p>
+          <button class="btn primary" id="addType" type="button">إضافة مخالفة</button>
           <div class="type-list" id="typeList" style="margin-top:12px"></div>
-        </section>
-      </div>
+        </section></div>
+      </section>
       <div class="settings-footer">تُحفظ البيانات محليًا افتراضيًا. المزامنة السحابية اختيارية ولا تبدأ إلا بعد تسجيل الدخول؛ خذ نسخة احتياطية عند الحاجة.</div>
     </div></article>
   </section>
@@ -675,8 +738,10 @@ function syncSettings(){const s=data.settings,r=s.rates;$('settingsCollector').v
 function openTypeDialog(type=null){editingTypeId=type?.id||null;$('typeDialogTitle').textContent=type?'تعديل تعريف المعاملة':'إضافة تعريف جديد';$('typeName').value=type?.name||'';$('typeBase').value=type?.base??'';$('typeHasSanad').checked=!!type?.hasSanad;$('typeFeeChecks').innerHTML=Object.entries(FEE_META).map(([key,label])=>`<label><input type="checkbox" data-fee-key="${key}" ${(type?.fees?.[key]?'checked':'')}>${label}</label>`).join('');const linkedIds=Array.isArray(type?.customStampIds)?type.customStampIds:[];$('typeCustomStampChecks').innerHTML=data.settings.customStamps.length?data.settings.customStamps.map(stamp=>`<label><input type="checkbox" data-custom-stamp-id="${escapeHTML(stamp.id)}" ${linkedIds.includes(stamp.id)?'checked':''}>${escapeHTML(stamp.name)} — ${escapeHTML(stampFormula(stamp))}</label>`).join(''):'<span class="type-meta">لا توجد طوابع مخصصة؛ أضف طابعًا من الإعدادات أولًا.</span>';renderCustomFeeEditors(customFeesFor(type));updateSelectAllTypeFees();$('addCustomFee').onclick=()=>{const fees=currentCustomFeeRows();fees.push({label:'',unit:''});renderCustomFeeEditors(fees)};$('customFeeRows').onclick=e=>{const remove=e.target.closest('[data-remove-custom-fee]');if(!remove)return;const fees=currentCustomFeeRows();fees.splice(Number(remove.dataset.removeCustomFee),1);renderCustomFeeEditors(fees)};$('typeDialog').showModal();$('typeName').focus()}
 function updateSelectAllTypeFees(){const checks=[...$('typeFeeChecks').querySelectorAll('[data-fee-key]')];$('toggleAllTypeFees').textContent=checks.length&&checks.every(el=>el.checked)?'إلغاء اختيار الكل':'اختيار الكل'}
 function saveType(){const name=$('typeName').value.trim();if(!name){alert('أدخل اسم التعريف.');$('typeName').focus();return}const customFees=[];for(const row of $('customFeeRows').querySelectorAll('[data-custom-fee-row]')){const label=row.querySelector('[data-custom-label]').value.trim(),unit=row.querySelector('[data-custom-unit]').value;if(!label||unit===''){alert('أكمل اسم وقيمة كل رسم أو طابع إضافي، أو احذف السطر الفارغ.');return}customFees.push({label,unit:safeInt(unit)})}const base=$('typeBase').value===''?null:safeInt($('typeBase').value),fees={};document.querySelectorAll('[data-fee-key]').forEach(el=>fees[el.dataset.feeKey]=el.checked);const customStampIds=[...$('typeCustomStampChecks').querySelectorAll('[data-custom-stamp-id]:checked')].map(el=>el.dataset.customStampId);const item={id:editingTypeId||`t-${Date.now()}-${Math.random().toString(16).slice(2,6)}`,name,base,hasSanad:$('typeHasSanad').checked,customFees,customStampIds,fees};const index=data.types.findIndex(t=>t.id===item.id);if(index>=0)data.types[index]=item;else data.types.push(item);persist();$('typeDialog').close();populateTypeSelect();renderTypes();renderCustomStampsSettings();renderFeesAndTotal(true)}
+function activateSettingsTab(name,focus=false){const buttons=[...document.querySelectorAll('.settings-tab')],selected=buttons.find(button=>button.dataset.settingsTab===name);if(!selected)return;buttons.forEach(button=>{const active=button===selected;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1});document.querySelectorAll('.settings-panel').forEach(panel=>{panel.hidden=panel.id!==selected.getAttribute('aria-controls')});if(focus)selected.focus()}
+function bindSettingsTabs(){const list=document.querySelector('.settings-tabs');if(!list)return;list.addEventListener('click',event=>{const button=event.target.closest('.settings-tab');if(button&&list.contains(button))activateSettingsTab(button.dataset.settingsTab)});list.addEventListener('keydown',event=>{const buttons=[...list.querySelectorAll('.settings-tab')],index=buttons.findIndex(button=>button.getAttribute('aria-selected')==='true');if(!buttons.length)return;let next=index;if(event.key==='Home')next=0;else if(event.key==='End')next=buttons.length-1;else if(event.key==='ArrowRight'||event.key==='ArrowLeft'){const rtl=getComputedStyle(list).direction==='rtl';const step=event.key==='ArrowRight'?(rtl?-1:1):(rtl?1:-1);next=(index+step+buttons.length)%buttons.length}else return;event.preventDefault();activateSettingsTab(buttons[next].dataset.settingsTab,true)});activateSettingsTab('collector')}
 function bindSettings(){ $('toggleAllTypeFees').addEventListener('click',()=>{const checks=[...$('typeFeeChecks').querySelectorAll('[data-fee-key]')],select=!checks.every(el=>el.checked);checks.forEach(el=>el.checked=select);updateSelectAllTypeFees()});$('typeFeeChecks').addEventListener('change',updateSelectAllTypeFees);$('settingsCollector').addEventListener('input',e=>{const old=data.settings.collectorName;data.settings.collectorName=e.target.value;if(!$('collector').value||$('collector').value===old)$('collector').value=e.target.value;persist()});$('settingsUnitName').addEventListener('input',e=>{const old=data.settings.unitName||'';data.settings.unitName=e.target.value;if(!$('unitName').value||$('unitName').value===old)$('unitName').value=e.target.value;persist()});$('draftEnabled').addEventListener('change',e=>{data.settings.draftEnabled=e.target.checked;persist();updateTypeHint();renderFeesAndTotal(true)});const map={rateSchool:'school',rateLocal:'local',localFixed:'localFixed',sanadRate:'sanad',warFee:'war',martyrFee:'martyr',disabilityFee:'disability',financialFee:'financial',receiptStampLow:'receiptLow',receiptStampMid:'receiptMid',receiptStampHigh:'receiptHigh'};for(const[id,key]of Object.entries(map))$(id).addEventListener('input',e=>{data.settings.rates[key]=num(e.target.value);persist();renderFeesAndTotal(true)});$('rateSchoolMode').addEventListener('change',e=>{data.settings.rateModes.school=e.target.value;persist();renderFeesAndTotal(true)});$('rateLocalMode').addEventListener('change',e=>{data.settings.rateModes.local=e.target.value;persist();renderFeesAndTotal(true)});$('addType').addEventListener('click',()=>openTypeDialog());$('saveType').addEventListener('click',saveType);$('closeTypeDialog').addEventListener('click',()=>$('typeDialog').close());$('cancelType').addEventListener('click',()=>$('typeDialog').close());$('typeList').addEventListener('click',e=>{const edit=e.target.closest('[data-edit-type]');if(edit){const t=data.types.find(x=>x.id===edit.dataset.editType);if(t)openTypeDialog(t);return}const del=e.target.closest('[data-delete-type]');if(del){const t=data.types.find(x=>x.id===del.dataset.deleteType);if(t&&confirm(`حذف تعريف «${t.name}» نهائيًا؟ لن تتأثر الإيصالات المحفوظة.`)){data.types=data.types.filter(x=>x.id!==t.id);persist();populateTypeSelect();renderTypes();renderFeesAndTotal(true)}}})}
-function init(){document.querySelectorAll('.tab-button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));populateTypeSelect(false);bindSettings();bindUsdSetting();syncUsdSetting();$('receiptNo').value=nextReceiptNumber();$('receiptDate').value=localDate();$('collector').value=data.settings.collectorName||'';$('unitName').value=data.settings.unitName||'';$('quantity').value='1';$('totalWords').value=numberWords(0);updateCurrencyUI();renderFeesAndTotal(true);
+function init(){document.querySelectorAll('.tab-button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));populateTypeSelect(false);bindSettingsTabs();bindSettings();bindUsdSetting();syncUsdSetting();$('receiptNo').value=nextReceiptNumber();$('receiptDate').value=localDate();$('collector').value=data.settings.collectorName||'';$('unitName').value=data.settings.unitName||'';$('quantity').value='1';$('totalWords').value=numberWords(0);updateCurrencyUI();renderFeesAndTotal(true);
 $('violationType').addEventListener('change',selectType);$('baseAmount').addEventListener('input',()=>{renderFeesAndTotal(true)});$('quantity').addEventListener('input',()=>{renderFeesAndTotal(true)});$('feeRows').addEventListener('input',e=>{if(e.target.matches('input[id^="manual"]'))updateTotals(true)});$('saveReceiptButton').addEventListener('click',saveReceipt);$('printReceiptButton').addEventListener('click',printCurrentReceipt);$('newReceipt').addEventListener('click',newReceipt);$('archiveSearch').addEventListener('input',renderArchive);$('archiveRows').addEventListener('click',e=>{const view=e.target.closest('[data-view]');if(view){openDetails(view.dataset.view);return}const print=e.target.closest('[data-print]');if(print){const r=data.receipts.find(x=>x.id===print.dataset.print);if(r)printReceipt(r);return}const del=e.target.closest('[data-delete]');if(del){const r=data.receipts.find(x=>x.id===del.dataset.delete);if(r&&confirm(`حذف الإيصال رقم ${r.receiptNo} نهائيًا؟`)){data.receipts=data.receipts.filter(x=>x.id!==r.id);persist();renderArchive()}}});$('closeDetail').addEventListener('click',()=>$('detailDialog').close());$('detailClose2').addEventListener('click',()=>$('detailDialog').close());$('detailPrint').addEventListener('click',()=>{const r=data.receipts.find(x=>x.id===currentDetailId);if(r){$('detailDialog').close();printReceipt(r)}});
 $('typeDialog').addEventListener('click',e=>{if(e.target===$('typeDialog'))$('typeDialog').close()});syncSettings();renderArchive();initSync();}
 function renderCustomStampsSettings(){const el=$('customStampList');if(!el)return;const stamps=data.settings.customStamps||[];el.innerHTML=stamps.length?stamps.map(stamp=>{const linked=data.types.filter(type=>(type.customStampIds||[]).includes(stamp.id)).length;return `<div class="type-item"><div><strong>${escapeHTML(stamp.name)}</strong><div class="type-meta">${escapeHTML(stampFormula(stamp))} — مسودة غير معتمدة</div><div class="type-meta">مرتبطة بـ ${fmt(linked)} ${linked===1?'تعريف':'تعريفات'}</div></div><div class="type-actions"><button class="btn small danger" type="button" data-delete-custom-stamp="${escapeHTML(stamp.id)}">حذف الطابع</button></div></div>`}).join(''):'<div class="archive-empty">لا توجد طوابع مخصصة بعد.</div>'}
