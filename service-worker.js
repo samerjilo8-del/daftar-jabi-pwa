@@ -1,9 +1,10 @@
-const CACHE_NAME = 'daftar-jabi-pwa-v1';
+const CACHE_NAME = 'daftar-jabi-pwa-v2-sync';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './pwa-register.js',
+  './vendor/supabase.js',
   './assets/formal-arabic.ttf',
   './assets/syria-emblem.svg',
   './icons/icon-192.png',
