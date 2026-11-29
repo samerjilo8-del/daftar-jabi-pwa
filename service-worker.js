@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daftar-jabi-pwa-v3-print';
+const CACHE_NAME = 'daftar-jabi-pwa-v4-mobile-ui';
 const APP_SHELL = [
   './',
   './index.html',
