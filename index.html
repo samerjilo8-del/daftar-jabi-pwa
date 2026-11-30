@@ -428,8 +428,122 @@ main{max-width:1050px;margin:0 auto;padding:0}
   .settings-panel .settings-card{padding:10px;border-radius:8px}
 }
 
+/* Design 3: selected warm-paper receipt layout applied to the live app. */
+:root{--green:#214c3e;--green-2:#1f5a47;--green-3:#edf3ee;--gold:#b59a61;--ink:#24352e;--muted:#68756e;--line:#d9d4c6;--paper:#fffefa;--bg:#f3f0e7;--warn:#8a5d14;--warn-bg:#fff8e8;--danger:#a33d36;--shadow:0 12px 32px rgba(35,58,46,.09)}
+body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+.topbar{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:calc(100% - 32px);max-width:1040px;min-height:126px;margin:14px auto 0;padding:16px 82px;background:var(--green);border-bottom:4px solid var(--gold);border-radius:18px 18px 0 0;color:#fff;text-align:center;box-shadow:0 5px 16px rgba(27,61,48,.12)}
+.legacy-ministry{color:#e2ece5;font-size:14px;line-height:1.35}
+.legacy-emblem{position:absolute;right:22px;left:auto;top:50%;transform:translateY(-50%);width:58px;height:52px;object-fit:contain;filter:brightness(0) invert(1)}
+.legacy-title{display:flex;justify-content:center;align-items:center;gap:9px;margin:5px 0 1px}
+.legacy-title h1{margin:0;color:#fff;font-size:clamp(21px,3vw,29px);font-weight:800;line-height:1.18}
+.topbar p{margin:2px 0 0;color:#e2ece5;font-size:13px}
+.tabs{display:grid;width:calc(100% - 32px);max-width:1040px;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px auto;padding:6px;background:#e5e9df;border:1px solid #d8d8c8;border-radius:13px}
+.tab-button{min-width:0;min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#173e33;font-size:15px;font-weight:800;white-space:nowrap}
+.tab-button:hover{background:rgba(255,255,255,.7);color:#173e33}
+.tab-button.active,.tab-button.active:hover{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 2px 7px rgba(20,55,42,.15)}
+main{width:calc(100% - 32px);max-width:1040px;margin:0 auto;padding:0 0 36px}
+.panel{position:relative;margin:0 0 14px;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.panel-top{display:block;height:5px;background:linear-gradient(90deg,var(--gold) 0 22%,var(--green) 22% 100%)}
+.form-wrap,.card-inner{padding:22px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:7px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.section-heading h2{margin:0;color:#173e33;font-size:20px;font-weight:800}
+.section-heading p{margin:0;color:var(--muted);font-size:13px}
+.section-heading.fee-heading{margin-top:19px}
+.fields-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.identity-fields{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0}
+.transaction-fields{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+.field-card{min-width:0;padding:9px 11px 8px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.field-card label{margin-bottom:3px;color:#66736a;font-size:13px;font-weight:700}
+.field-card input,.field-card select{display:block;width:100%;min-width:0;padding:7px 0;border:0;border-bottom:1px solid #e4e0d5;border-radius:0;background:transparent;color:var(--ink);font-size:16px;font-weight:700}
+.field-card input:focus,.field-card select:focus{outline:0;border-bottom:2px solid var(--green)}
+.currency-conversion{min-height:15px;margin:8px 2px 14px;color:var(--muted);font-size:12px;line-height:1.35}
+.fee-list-wrap{margin-top:8px;border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}
+.fee-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.fee-table th{padding:9px 8px;background:#edf1e9;color:#173e33;font-weight:800;text-align:right;border:0;border-bottom:1px solid var(--line);line-height:1.4}
+.fee-table td{padding:7px 8px;border:0;border-bottom:1px solid #e8e5db;vertical-align:middle;overflow-wrap:anywhere;line-height:1.35}
+.fee-table tbody tr:nth-child(even){background:#faf9f4}
+.fee-table tbody tr:last-child td{border-bottom:0}
+.fee-table th:nth-child(1),.fee-table td:nth-child(1){width:40%}
+.fee-table th:nth-child(2),.fee-table td:nth-child(2){width:22%}
+.fee-table th:nth-child(3),.fee-table td:nth-child(3){width:14%;text-align:center}
+.fee-table th:nth-child(4),.fee-table td:nth-child(4){width:24%}
+.fee-table .fee-status{color:#77643d;font-size:11px}
+.fee-table-input{margin-top:4px;padding:6px;border:1px solid #d9d4c6;border-radius:7px;background:#fff;font-size:13px}
+.total{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:8px;row-gap:8px;margin-top:14px;padding:13px 15px;border:1px solid #d9cfb4;border-radius:12px;background:#f5f0e2;text-align:right}
+.legacy-total-label{grid-column:1;grid-row:1;color:#173e33;font-size:16px;font-weight:800}
+.legacy-total-amount{grid-column:2;grid-row:1;color:#173e33;font-size:23px;font-weight:900;white-space:nowrap}
+.total>span{grid-column:3;grid-row:1;color:#173e33;font-weight:700}
+.legacy-per-item{display:none!important}
+.legacy-words{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin-top:0;padding-top:8px;border-top:1px solid #dfd6c0}
+.legacy-words label{color:#173e33;font-size:14px;font-weight:800}
+.legacy-words textarea{width:100%;min-width:0;min-height:34px;padding:5px 9px;border:1px solid #ddd6c5;border-radius:7px;background:#fff;color:var(--ink);font-size:14px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+.actions .btn{min-height:43px;padding:8px 12px;border:1px solid var(--green);border-radius:9px;background:#fff;color:#173e33;font-size:15px;font-weight:800;box-shadow:none}
+.actions .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.actions .btn:nth-child(3){grid-column:1/-1;border-color:#d7d2c4;background:#faf9f4;color:#173e33}
+.actions .btn:hover{transform:none;box-shadow:0 2px 7px rgba(20,55,42,.12)}
+.archive-table-wrap{border-color:var(--line);border-radius:10px}
+.archive-table th{background:var(--green);color:#fff}
+.archive-table th,.archive-table td{border-color:var(--line)}
+.settings-card{border-color:var(--line);border-radius:12px;background:#fff}
+.settings-card h2,.settings-card h3{color:#173e33}
+.settings-tabs{background:#e5e9df;border-color:#d8d8c8}
+.settings-tab{color:#173e33}
+.settings-tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+@media(max-width:700px){
+  body{font-size:14px;line-height:1.4}
+  .topbar{width:calc(100% - 18px);min-height:100px;margin:10px 9px 0;padding:11px 48px 10px;border-radius:12px 12px 0 0}
+  .legacy-ministry{font-size:11px;line-height:1.2}
+  .legacy-emblem{right:9px;width:34px;height:32px}
+  .legacy-title{gap:6px;margin:4px 0 1px}
+  .legacy-title h1{font-size:20px;line-height:1.18}
+  .topbar p{font-size:11px}
+  .tabs{width:calc(100% - 18px);gap:4px;margin:7px 9px;padding:4px;border-radius:10px}
+  .tab-button{min-height:38px;padding:5px 2px;font-size:13px;line-height:1.2;border-radius:7px}
+  main{width:calc(100% - 18px);padding:0 0 18px}
+  .panel{margin:0 0 9px;border-radius:11px}
+  .panel-top{height:4px}
+  .form-wrap,.card-inner{padding:13px 10px}
+  .section-heading{margin:5px 0 9px;padding-bottom:6px}
+  .section-heading h2{font-size:16px}
+  .section-heading.fee-heading{margin-top:13px}
+  .fields-grid,.identity-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .transaction-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:7px}
+  .field-card{padding:7px 8px;border-radius:8px}
+  .field-card label{font-size:11px;line-height:1.25}
+  .field-card input,.field-card select{padding:5px 0;font-size:13px}
+  .currency-conversion{margin:6px 1px 10px;font-size:10px}
+  .fee-list-wrap{border-radius:8px}
+  .fee-table{font-size:11px}
+  .fee-table th{padding:6px 4px;font-size:11px}
+  .fee-table td{padding:5px 4px;line-height:1.25}
+  .fee-table th:nth-child(1),.fee-table td:nth-child(1){width:40%}
+  .fee-table th:nth-child(2),.fee-table td:nth-child(2){width:23%}
+  .fee-table th:nth-child(3),.fee-table td:nth-child(3){width:12%}
+  .fee-table th:nth-child(4),.fee-table td:nth-child(4){width:25%}
+  .fee-table-input{padding:5px 3px;font-size:11px}
+  .total{gap:5px 8px;margin-top:9px;padding:9px 10px}
+  .legacy-total-label{font-size:12px}
+  .legacy-total-amount{font-size:20px}
+  .legacy-words{gap:6px;padding-top:6px}
+  .legacy-words label{font-size:11px}
+  .legacy-words textarea{min-height:28px;padding:4px 6px;font-size:10px}
+  .actions{gap:6px;margin-top:9px}
+  .actions .btn{min-height:36px;padding:6px 5px;font-size:12px}
+  .archive-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+  .settings-card{padding:12px}
+}
+@media(max-width:380px){
+  .legacy-ministry{font-size:10px}
+  .tab-button{font-size:11px}
+  .field-card label{font-size:10px}
+  .field-card input,.field-card select{font-size:12px}
+  .fee-table{font-size:10px}
+  .fee-table th{font-size:10px}
+}
+
 </style>
-<meta name="theme-color" content="#174f40">
+<meta name="theme-color" content="#214c3e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
