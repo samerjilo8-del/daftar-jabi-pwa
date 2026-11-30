@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daftar-jabi-pwa-v5-settings-tabs';
+const CACHE_NAME = 'daftar-jabi-pwa-v6-no-sample-number';
 const APP_SHELL = [
   './',
   './index.html',
